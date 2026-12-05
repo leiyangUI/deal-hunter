@@ -1,0 +1,2455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>DEAL HUNTER</title>
+    <style>
+      :root {
+        --paper: #f6efdc;
+        --card: #efe6cf;
+        --ink: #141414;
+        --mut: #6d6657;
+        --mint: #76d9a0;
+        box-sizing: border-box;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #d8cfb6;
+        font-family:
+          "Marker Felt", "Comic Sans MS", "Chalkboard SE", Inter, system-ui,
+          sans-serif;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      #w {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+          env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+      }
+      #st {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        border: 3px solid var(--ink);
+        box-shadow: 0 5px 0 var(--ink);
+        font-size: 14px;
+        color: var(--ink);
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .hud {
+        position: absolute;
+        top: 0.6em;
+        left: 0.6em;
+        display: flex;
+        gap: 0.6em;
+        align-items: center;
+      }
+      .pill,
+      .hud button,
+      .box button {
+        font: inherit;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--paper);
+        border: 2.5px solid var(--ink);
+        border-radius: 999px;
+        padding: 0.3em 0.9em;
+        box-shadow: 0 3px 0 var(--ink);
+        cursor: pointer;
+      }
+      .co {
+        display: inline-grid;
+        place-items: center;
+        width: 1.3em;
+        height: 1.3em;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #fff3b0,
+          #f6c744 55%,
+          #b9780a
+        );
+        border: 2px solid #a8680a;
+        vertical-align: -0.3em;
+        font: bold 0.8em sans-serif;
+        color: #7a5200;
+      }
+      .co:before {
+        content: "$";
+      }
+      .pad {
+        position: absolute;
+        bottom: 0.8em;
+        display: flex;
+        gap: 0.7em;
+      }
+      .pad.l {
+        left: 0.8em;
+      }
+      .pad.r {
+        right: 0.8em;
+      }
+      .pad button {
+        width: 4.2em;
+        height: 4.2em;
+        border-radius: 50%;
+        border: 3px solid var(--ink);
+        background: var(--paper);
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+        font-size: 1.05em;
+        box-shadow: 0 4px 0 var(--ink);
+        touch-action: none;
+        cursor: pointer;
+      }
+      #be.near {
+        background: var(--mint);
+        animation: pu 0.5s infinite alternate;
+      }
+      @keyframes pu {
+        to {
+          transform: scale(1.12);
+        }
+      }
+      #ov {
+        position: absolute;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: #140f0573;
+        padding: 0.8em;
+      }
+      #ov.on {
+        display: flex;
+      }
+      #ov.gm {
+        padding: 0;
+        background: none;
+      }
+      .box {
+        background: var(--card);
+        color: var(--ink);
+        border: 3px solid var(--ink);
+        border-radius: 1em;
+        box-shadow: 0 5px 0 var(--ink);
+        padding: 1em 1.2em;
+        width: 100%;
+        max-width: 34em;
+        max-height: 100%;
+        overflow: auto;
+      }
+      .box h2 {
+        margin: 0 0 0.3em;
+        font-size: 1.4em;
+      }
+      .box p {
+        margin: 0.35em 0;
+      }
+      .mut {
+        color: var(--mut);
+        font-size: 0.9em;
+      }
+      .row {
+        display: flex;
+        gap: 0.6em;
+        flex-wrap: wrap;
+        margin-top: 0.7em;
+      }
+      .box button {
+        border-radius: 0.8em;
+        padding: 0.45em 1em;
+      }
+      .box button.pri {
+        background: var(--mint);
+      }
+      .box .x {
+        float: right;
+        border: 0;
+        background: none;
+        box-shadow: none;
+        font-size: 1.4em;
+        padding: 0 0.2em;
+      }
+      .tk {
+        display: block;
+        width: 100%;
+        max-width: 17em;
+        height: auto;
+        margin: 0.3em auto;
+      }
+      .ch {
+        display: flex;
+        gap: 0.6em;
+        justify-content: center;
+        margin: 0.6em 0;
+      }
+      .ch canvas {
+        width: 7.5em;
+        height: auto;
+        border: 3px solid transparent;
+        border-radius: 0.8em;
+        cursor: pointer;
+      }
+      .ch canvas.on {
+        border-color: var(--ink);
+        box-shadow: 0 3px 0 var(--ink);
+      }
+      #toast {
+        position: absolute;
+        left: 50%;
+        top: 3.2em;
+        transform: translateX(-50%);
+        background: var(--ink);
+        color: var(--paper);
+        padding: 0.4em 0.9em;
+        border-radius: 0.8em;
+        opacity: 0;
+        transition: 0.2s;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      #toast.on {
+        opacity: 1;
+      }
+      .x2 {
+        position: absolute;
+        top: 0.6em;
+        right: 0.6em;
+        font: inherit;
+        font-weight: 700;
+        background: var(--paper);
+        border: 2.5px solid var(--ink);
+        border-radius: 999px;
+        padding: 0.2em 0.7em;
+        box-shadow: 0 3px 0 var(--ink);
+        cursor: pointer;
+      }
+      #hp {
+        color: #e5483b;
+        letter-spacing: 0.1em;
+      }
+      .hud {
+        flex-wrap: wrap;
+        max-width: calc(100% - 1.2em);
+      }
+      .hud small {
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="w">
+      <div id="st">
+        <canvas id="cv"></canvas>
+        <div class="hud">
+          <span class="pill" id="hp"></span
+          ><span class="pill">Score <b id="sc">0</b> · Lv <b id="lv">1</b></span
+          ><span class="pill"
+            ><i class="co"></i> <b id="hc">0</b>
+            <small id="tr">Basic</small></span
+          ><button id="bcp">Coupons (<span id="hn">0</span>)</button
+          ><button id="bps">II</button>
+        </div>
+        <div class="pad r"><button id="jb">JUMP</button></div>
+        <div id="ov"></div>
+        <div id="toast"></div>
+      </div>
+    </div>
+    <script>
+      const SHP = (() => {
+        const INK = "#141414",
+          CRM = "#fffaf0",
+          PAPER = "#f6efdc",
+          COL = { m: "#76d9a0", b: "#f2c46d", s: "#a8d8e8", l: "#cdbcf0" },
+          GOLD = "#f6c744";
+        let c,
+          sd = 1;
+        const rnd = () => {
+            sd = (sd * 16807) % 2147483647;
+            return sd / 2147483647;
+          },
+          r = (a) => (rnd() - 0.5) * 2 * a;
+        const L = (a, b, x, y, w = 5) => {
+          const dx = x - a,
+            dy = y - b,
+            d = Math.hypot(dx, dy) || 1,
+            ux = dx / d,
+            uy = dy / d,
+            o = rnd() * 4,
+            p = rnd() * 4;
+          c.lineWidth = w;
+          c.beginPath();
+          c.moveTo(a - ux * o + r(1), b - uy * o + r(1));
+          c.quadraticCurveTo(
+            (a + x) / 2 + r(2.2),
+            (b + y) / 2 + r(2.2),
+            x + ux * p + r(1),
+            y + uy * p + r(1),
+          );
+          c.stroke();
+        };
+        const F = (q, col, o = 3) => {
+          c.fillStyle = col;
+          c.beginPath();
+          q.forEach((p, i) =>
+            c[i ? "lineTo" : "moveTo"](p[0] + o + r(1.5), p[1] + o + r(1.5)),
+          );
+          c.closePath();
+          c.fill();
+        };
+        const P = (q, col, w = 5) => {
+          F(q, col);
+          for (let i = 0; i < q.length; i++) {
+            const a = q[i],
+              b = q[(i + 1) % q.length];
+            L(a[0], a[1], b[0], b[1], w);
+          }
+        };
+        const B = (x, y, w, h, col, ww) =>
+          P(
+            [
+              [x, y],
+              [x + w, y],
+              [x + w, y + h],
+              [x, y + h],
+            ],
+            col,
+            ww,
+          );
+        const E = (x, y, rx, ry, col, w = 5) => {
+          if (col) {
+            c.fillStyle = col;
+            c.beginPath();
+            c.ellipse(x + 3, y + 3, rx, ry, 0, 0, 7);
+            c.fill();
+          }
+          c.lineWidth = w;
+          c.beginPath();
+          const n = 28,
+            a0 = rnd() * 6.28;
+          for (let i = 0; i <= n; i++) {
+            const a = a0 + (i / n) * 6.28 * 1.04;
+            c[i ? "lineTo" : "moveTo"](
+              x + Math.cos(a) * rx * (1 + r(0.03)),
+              y + Math.sin(a) * ry * (1 + r(0.03)),
+            );
+          }
+          c.stroke();
+        };
+        const Cv = (a, b, x, y, bx, by, w = 4) => {
+          c.lineWidth = w;
+          c.beginPath();
+          c.moveTo(a, b);
+          c.quadraticCurveTo(bx + r(2), by + r(2), x, y);
+          c.stroke();
+        };
+        function cloud(x, y, s) {
+          let cx = x;
+          const bm = [],
+            n = 3 + ((rnd() * 2) | 0);
+          for (let i = 0; i < n; i++) {
+            const rr = s * (12 + rnd() * 12);
+            cx += rr;
+            bm.push([cx, rr]);
+            cx += rr * 0.7;
+          }
+          c.fillStyle = CRM;
+          c.beginPath();
+          c.moveTo(x, y);
+          bm.forEach(([bx, rr]) => c.arc(bx + 2, y + 2, rr, Math.PI, 0));
+          c.lineTo(cx, y);
+          c.closePath();
+          c.fill();
+          c.lineWidth = 4;
+          c.beginPath();
+          c.moveTo(x - 2, y + 1);
+          bm.forEach(([bx, rr]) =>
+            c.arc(bx, y - rr * 0.1, rr, Math.PI + 0.1, -0.1),
+          );
+          c.lineTo(cx + 4, y + 2);
+          c.stroke();
+          c.lineWidth = 2.5;
+          bm.forEach(([bx, rr], i) => {
+            if (i % 2 == 0) {
+              c.beginPath();
+              c.arc(bx, y - rr * 0.45, rr * 0.35, 3.6, 5.2);
+              c.stroke();
+            }
+          });
+        }
+        const spark = (x, y, s) =>
+          P(
+            [
+              [x, y - s],
+              [x + s * 0.25, y - s * 0.25],
+              [x + s, y],
+              [x + s * 0.25, y + s * 0.25],
+              [x, y + s],
+              [x - s * 0.25, y + s * 0.25],
+              [x - s, y],
+              [x - s * 0.25, y - s * 0.25],
+            ],
+            INK,
+            2,
+          );
+        const star = (x, y, s, col) =>
+          P(
+            Array.from({ length: 10 }, (_, i) => {
+              const a = -1.57 + i * 0.628,
+                d = i % 2 ? s * 0.45 : s;
+              return [x + Math.cos(a) * d, y + Math.sin(a) * d];
+            }),
+            col,
+            4,
+          );
+        function swirl(x, y, s) {
+          c.lineWidth = 3;
+          c.beginPath();
+          for (let t = 0; t < 13; t += 0.4) {
+            const q = (t * s) / 6;
+            c[t ? "lineTo" : "moveTo"](
+              x + Math.cos(t) * q,
+              y + Math.sin(t) * q,
+            );
+          }
+          c.stroke();
+        }
+        function wave(x, y, w) {
+          c.lineWidth = 3.5;
+          c.beginPath();
+          for (let i = 0; i <= w; i += 4)
+            c[i ? "lineTo" : "moveTo"](x + i, y + Math.sin(i / 6) * 6);
+          c.stroke();
+        }
+        function sun(x, y, s) {
+          E(x, y, s, s, COL.b, 5);
+          for (let i = 0; i < 9; i++) {
+            const a = i * 0.698,
+              d = s + 8,
+              e = s + 10 + rnd() * 10;
+            L(
+              x + Math.cos(a) * d,
+              y + Math.sin(a) * d,
+              x + Math.cos(a) * e,
+              y + Math.sin(a) * e,
+              3.5,
+            );
+          }
+        }
+        function arrow(x, y) {
+          Cv(x, y, x + 60, y - 10, x + 30, y - 40, 4);
+          L(x + 60, y - 10, x + 48, y - 12, 4);
+          L(x + 60, y - 10, x + 56, y + 2, 4);
+        }
+        function coin(x, y, s, col, dots) {
+          E(x, y, s, s, col, 6);
+          E(x, y, s * 0.72, s * 0.72, null, 2.5);
+          c.fillStyle = INK;
+          c.font =
+            "bold " +
+            s * 1.2 +
+            'px "Marker Felt","Comic Sans MS",cursive,sans-serif';
+          c.textAlign = "center";
+          c.fillText("$", x, y + s * 0.42);
+          if (dots)
+            [
+              [0.9, 0.6],
+              [1.1, 0.35],
+              [0.7, 0.95],
+            ].forEach((d) => {
+              c.beginPath();
+              c.arc(x + d[0] * s * 0.8, y + d[1] * s * 0.8, 2.2, 0, 7);
+              c.fill();
+            });
+        }
+        const SH = [
+          [
+            "Bakery",
+            "面包店",
+            "b",
+            (a) => {
+              P(
+                [
+                  [100, 140],
+                  [96, 118],
+                  [112, 98],
+                  [160, 92],
+                  [208, 98],
+                  [224, 118],
+                  [220, 140],
+                ],
+                a,
+              );
+              L(128, 104, 138, 130, 4);
+              L(158, 98, 166, 128, 4);
+              L(188, 104, 196, 130, 4);
+            },
+          ],
+          [
+            "Café",
+            "咖啡店",
+            "s",
+            (a) => {
+              E(160, 142, 60, 9, CRM, 4);
+              E(214, 114, 16, 13, null, 5);
+              P(
+                [
+                  [118, 98],
+                  [202, 98],
+                  [192, 136],
+                  [128, 136],
+                ],
+                CRM,
+              );
+              P(
+                [
+                  [118, 98],
+                  [202, 98],
+                  [200, 110],
+                  [120, 110],
+                ],
+                a,
+                4,
+              );
+              Cv(140, 90, 142, 66, 128, 76);
+              Cv(165, 90, 168, 62, 152, 74);
+              Cv(188, 90, 190, 68, 176, 76);
+            },
+          ],
+          [
+            "Bookstore",
+            "书店",
+            "m",
+            (a) => {
+              B(98, 124, 124, 22, COL.b);
+              B(108, 102, 106, 22, a);
+              P(
+                [
+                  [116, 78],
+                  [212, 84],
+                  [210, 102],
+                  [114, 100],
+                ],
+                COL.s,
+              );
+              L(130, 128, 130, 142, 3);
+              L(150, 106, 150, 120, 3);
+            },
+          ],
+          [
+            "Florist",
+            "花店",
+            "l",
+            (a) => {
+              P(
+                [
+                  [136, 120],
+                  [184, 120],
+                  [178, 146],
+                  [142, 146],
+                ],
+                "#d9b08c",
+              );
+              L(160, 120, 160, 80);
+              E(140, 100, 15, 8, COL.m);
+              E(182, 96, 15, 8, COL.m);
+              for (let i = 0; i < 5; i++)
+                E(
+                  160 + Math.cos(i * 1.257) * 17,
+                  62 + Math.sin(i * 1.257) * 17,
+                  12,
+                  12,
+                  a,
+                );
+              E(160, 62, 9, 9, COL.b);
+            },
+          ],
+          [
+            "Fashion",
+            "服装店",
+            "s",
+            (a) => {
+              Cv(160, 76, 148, 58, 160, 56, 5);
+              L(160, 76, 112, 102);
+              L(160, 76, 208, 102);
+              P(
+                [
+                  [128, 98],
+                  [112, 108],
+                  [118, 124],
+                  [128, 120],
+                  [128, 146],
+                  [192, 146],
+                  [192, 120],
+                  [202, 124],
+                  [208, 108],
+                  [192, 98],
+                  [176, 104],
+                  [144, 104],
+                ],
+                a,
+              );
+            },
+          ],
+          [
+            "Shoes",
+            "鞋店",
+            "b",
+            (a) => {
+              B(96, 132, 128, 14, CRM);
+              P(
+                [
+                  [100, 132],
+                  [104, 100],
+                  [130, 94],
+                  [150, 112],
+                  [190, 118],
+                  [222, 132],
+                ],
+                a,
+              );
+              L(116, 104, 128, 114, 3);
+              L(126, 98, 138, 108, 3);
+              L(150, 112, 162, 120, 3);
+            },
+          ],
+          [
+            "Grocery",
+            "杂货店",
+            "m",
+            (a) => {
+              Cv(110, 104, 210, 104, 160, 50, 5);
+              P(
+                [
+                  [98, 104],
+                  [222, 104],
+                  [206, 146],
+                  [114, 146],
+                ],
+                COL.b,
+              );
+              L(122, 104, 128, 146, 3);
+              L(160, 104, 160, 146, 3);
+              L(198, 104, 192, 146, 3);
+              E(136, 90, 14, 13, "#d9534f");
+              L(136, 78, 142, 70, 3);
+              P(
+                [
+                  [176, 70],
+                  [190, 70],
+                  [190, 104],
+                  [176, 104],
+                ],
+                a,
+                4,
+              );
+            },
+          ],
+          [
+            "Pharmacy",
+            "药店",
+            "m",
+            (a) => {
+              P(
+                [
+                  [140, 48],
+                  [180, 48],
+                  [180, 78],
+                  [208, 78],
+                  [208, 118],
+                  [180, 118],
+                  [180, 146],
+                  [140, 146],
+                  [140, 118],
+                  [112, 118],
+                  [112, 78],
+                  [140, 78],
+                ],
+                a,
+              );
+            },
+          ],
+          [
+            "Barber",
+            "理发店",
+            "s",
+            (a) => {
+              B(140, 66, 40, 78, CRM);
+              P(
+                [
+                  [140, 78],
+                  [180, 66],
+                  [180, 82],
+                  [140, 94],
+                ],
+                a,
+                3,
+              );
+              P(
+                [
+                  [140, 106],
+                  [180, 94],
+                  [180, 110],
+                  [140, 122],
+                ],
+                "#d9534f",
+                3,
+              );
+              E(160, 64, 22, 8, COL.s);
+              E(160, 146, 22, 8, COL.s);
+            },
+          ],
+          [
+            "Toys",
+            "玩具店",
+            "b",
+            (a) => {
+              E(124, 78, 14, 14, a);
+              E(196, 78, 14, 14, a);
+              E(160, 104, 46, 40, a);
+              E(160, 116, 18, 14, CRM);
+              E(144, 98, 4, 4, INK, 6);
+              E(176, 98, 4, 4, INK, 6);
+              E(160, 110, 5, 4, INK, 6);
+            },
+          ],
+          [
+            "Electronics",
+            "电子店",
+            "l",
+            (a) => {
+              B(112, 62, 96, 66, CRM);
+              B(120, 70, 80, 50, a, 4);
+              Cv(142, 98, 178, 98, 160, 114);
+              P(
+                [
+                  [96, 132],
+                  [224, 132],
+                  [212, 146],
+                  [108, 146],
+                ],
+                CRM,
+              );
+            },
+          ],
+          [
+            "Restaurant",
+            "餐厅",
+            "m",
+            (a) => {
+              E(160, 120, 52, 22, CRM);
+              E(160, 120, 32, 13, a, 3);
+              L(92, 66, 92, 90, 4);
+              L(100, 66, 100, 90, 4);
+              L(108, 66, 108, 90, 4);
+              L(92, 90, 108, 90, 4);
+              L(100, 90, 100, 142, 5);
+              P(
+                [
+                  [216, 66],
+                  [228, 70],
+                  [228, 142],
+                  [216, 142],
+                ],
+                CRM,
+              );
+            },
+          ],
+          [
+            "Ice cream",
+            "冰淇淋店",
+            "l",
+            (a) => {
+              P(
+                [
+                  [130, 96],
+                  [190, 96],
+                  [160, 146],
+                ],
+                COL.b,
+              );
+              L(144, 100, 164, 138, 3);
+              L(176, 100, 156, 138, 3);
+              E(146, 86, 24, 20, a);
+              E(176, 84, 22, 20, CRM);
+              E(160, 66, 20, 18, COL.m);
+              E(160, 48, 6, 6, "#d9534f", 4);
+            },
+          ],
+          [
+            "Pet shop",
+            "宠物店",
+            "b",
+            (a) => {
+              E(160, 118, 28, 22, a);
+              E(128, 94, 10, 14, a);
+              E(150, 78, 10, 15, a);
+              E(172, 78, 10, 15, a);
+              E(194, 94, 10, 14, a);
+            },
+          ],
+          [
+            "Cheese",
+            "奶酪店",
+            "m",
+            (a) => {
+              P(
+                [
+                  [96, 140],
+                  [130, 82],
+                  [226, 96],
+                  [226, 140],
+                ],
+                COL.b,
+              );
+              E(152, 118, 8, 7, CRM, 3);
+              E(190, 112, 10, 9, CRM, 3);
+              E(210, 130, 6, 5, CRM, 3);
+              L(130, 82, 130, 140, 3);
+            },
+          ],
+          [
+            "Optician",
+            "眼镜店",
+            "s",
+            (a) => {
+              E(128, 106, 28, 24, "#e6f2f6");
+              E(192, 106, 28, 24, "#e6f2f6");
+              Cv(156, 102, 164, 102, 160, 92);
+              L(100, 100, 84, 92);
+              L(220, 100, 236, 92);
+              L(116, 98, 124, 94, 3);
+            },
+          ],
+        ];
+        function shop(i) {
+          const [n, zh, k, pr] = SH[i],
+            a = COL[k];
+          sd = 1000 + i * 7919;
+          c.strokeStyle = INK;
+          c.lineCap = "round";
+          c.lineJoin = "round";
+          B(60, 150, 200, 150, CRM);
+          B(48, 142, 224, 14, a, 4);
+          B(82, 162, 156, 34, a);
+          c.fillStyle = INK;
+          c.font =
+            'bold 17px "Marker Felt","Comic Sans MS","Chalkboard SE",cursive,sans-serif';
+          c.textAlign = "center";
+          c.fillText(n.toUpperCase(), 160, 185);
+          for (let j = 0; j < 5; j++) {
+            const x0 = 70 + j * 36;
+            c.fillStyle = j % 2 ? CRM : a;
+            c.beginPath();
+            c.moveTo(x0 + 3, 202);
+            c.lineTo(x0 + 39, 202);
+            c.lineTo(x0 + 39, 214);
+            c.arc(x0 + 21, 214, 18, 0, Math.PI);
+            c.closePath();
+            c.fill();
+            c.lineWidth = 4;
+            c.beginPath();
+            c.moveTo(x0, 199);
+            c.lineTo(x0, 214);
+            c.arc(x0 + 18, 214, 18, Math.PI, 0, true);
+            c.stroke();
+          }
+          B(76, 236, 72, 52, "#e6f2f6");
+          L(88, 282, 106, 244, 3);
+          L(100, 284, 118, 248, 3);
+          B(172, 234, 60, 66, a);
+          E(218, 270, 3, 3, INK, 6);
+          pr(a);
+        }
+
+        return {
+          SH,
+          cloud,
+          shopDraw: shop,
+          setC: (x) => {
+            c = x;
+          },
+          seed: (v) => {
+            sd = v;
+          },
+          L,
+          B,
+          E,
+          CRM,
+          PAPER,
+          COL,
+          INK,
+        };
+      })();
+      const AST = (() => {
+        const INK = "#141414",
+          BG = "#efe6cf",
+          MINT = ["#e1faee", "#76d9a0", "#2f9f6c"],
+          GOLD = ["#fff3b0", "#f6c744", "#b9780a"],
+          SK = ["#ffeeda", "#ffd3ae", "#e2a47c"],
+          CRM = ["#fffdf5", "#f6eed9", "#d9cba6"],
+          HAIR = ["#6a584c", "#2f2620", "#17110d"],
+          NAVY = ["#7b7d96", "#4a4c66", "#2b2c3d"];
+        const FONT =
+          '"Marker Felt","Comic Sans MS","Chalkboard SE",cursive,sans-serif';
+        let c,
+          T = 0,
+          sd = 1;
+        const rnd = () => {
+            sd = (sd * 16807) % 2147483647;
+            return sd / 2147483647;
+          },
+          r = (a) => (rnd() - 0.5) * 2 * a;
+        const L = (a, b, x, y, w = 4) => {
+          c.strokeStyle = INK;
+          c.lineWidth = w;
+          c.lineCap = "round";
+          c.beginPath();
+          c.moveTo(a + r(1), b + r(1));
+          c.quadraticCurveTo(
+            (a + x) / 2 + r(2),
+            (b + y) / 2 + r(2),
+            x + r(1),
+            y + r(1),
+          );
+          c.stroke();
+        };
+        function blob(x, y, rx, ry, p, rot = 0) {
+          c.save();
+          c.translate(x, y);
+          c.rotate(rot);
+          c.scale(1, ry / rx);
+          const g = c.createRadialGradient(
+            -rx * 0.35,
+            -rx * 0.4,
+            rx * 0.08,
+            0,
+            0,
+            rx * 1.05,
+          );
+          g.addColorStop(0, p[0]);
+          g.addColorStop(0.45, p[1]);
+          g.addColorStop(1, p[2]);
+          c.fillStyle = g;
+          c.beginPath();
+          c.arc(0, 0, rx, 0, 7);
+          c.fill();
+          c.restore();
+        }
+        function shade(x, y, rx, ry, a = 0.25) {
+          c.save();
+          c.translate(x, y);
+          c.scale(1, ry / rx);
+          const g = c.createRadialGradient(0, 0, 0, 0, 0, rx);
+          g.addColorStop(0, "rgba(70,45,20," + a + ")");
+          g.addColorStop(1, "rgba(70,45,20,0)");
+          c.fillStyle = g;
+          c.beginPath();
+          c.arc(0, 0, rx, 0, 7);
+          c.fill();
+          c.restore();
+        }
+        function shine(x, y, rx, ry, rot = -0.6, a = 0.6) {
+          c.save();
+          c.translate(x, y);
+          c.rotate(rot);
+          c.fillStyle = "rgba(255,255,255," + a + ")";
+          c.beginPath();
+          c.ellipse(0, 0, rx, ry, 0, 0, 7);
+          c.fill();
+          c.restore();
+        }
+        const rr = (x, y, w, h, rad, f) => {
+          c.fillStyle = f;
+          c.beginPath();
+          c.moveTo(x + rad, y);
+          c.arcTo(x + w, y, x + w, y + h, rad);
+          c.arcTo(x + w, y + h, x, y + h, rad);
+          c.arcTo(x, y + h, x, y, rad);
+          c.arcTo(x, y, x + w, y, rad);
+          c.closePath();
+          c.fill();
+        };
+        const star = (rad) => {
+          c.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const a = -1.57 + i * 0.628,
+              d = i % 2 ? rad * 0.45 : rad;
+            c[i ? "lineTo" : "moveTo"](Math.cos(a) * d, Math.sin(a) * d);
+          }
+          c.closePath();
+        };
+        function spark(x, y, s) {
+          L(x - s, y, x + s, y, 3);
+          L(x, y - s, x, y + s, 3);
+        }
+        function doodles(k) {
+          sd = k * 31 + 5;
+          [
+            [26, 34],
+            [270, 40],
+            [34, 262],
+            [268, 258],
+          ].forEach((p, i) => {
+            if (i % 2 == k % 2 || i == 1) spark(p[0], p[1], 7 + (i % 3) * 2);
+            else {
+              c.strokeStyle = INK;
+              c.lineWidth = 3;
+              c.beginPath();
+              for (let t = 0; t < 10; t += 0.4)
+                c[t ? "lineTo" : "moveTo"](
+                  p[0] + Math.cos(t) * t * 1.6,
+                  p[1] + Math.sin(t) * t * 1.6,
+                );
+              c.stroke();
+            }
+          });
+        }
+        function coin(x, y, s, type, k, ns) {
+          const sn = Math.sin(T * 2.6 + k),
+            cs = Math.cos(T * 2.6 + k),
+            w = Math.max(0.1, Math.abs(cs)),
+            o = Math.sign(sn || 1) * s * 0.13 * Math.abs(sn);
+          if (!ns) y += Math.sin(T * 3 + k) * 4;
+          if (!ns) shade(x, y + s * 1.2, s * 0.75, s * 0.17, 0.28);
+          const pal = type == 1 ? MINT : GOLD,
+            edge = type == 1 ? "#2a8a5c" : "#a8680a";
+          c.fillStyle = edge;
+          for (let j = 0; j <= 6; j++) {
+            c.beginPath();
+            c.ellipse(x - o + (2 * o * j) / 6, y, s * w, s, 0, 0, 7);
+            c.fill();
+          }
+          blob(x + o, y, s * w, s, pal);
+          if (w > 0.3) {
+            c.save();
+            c.translate(x + o, y);
+            c.scale(w, 1);
+            c.lineWidth = 3.5;
+            c.strokeStyle =
+              type == 1 ? "rgba(20,90,55,.35)" : "rgba(120,70,0,.35)";
+            c.beginPath();
+            c.arc(0, 0, s * 0.76, 0, 7);
+            c.stroke();
+            if (type == 2) {
+              c.fillStyle = "rgba(130,75,5,.85)";
+              star(s * 0.5);
+              c.fill();
+              c.fillStyle = "rgba(255,255,255,.55)";
+              c.translate(-1.5, -2);
+              star(s * 0.5);
+              c.fill();
+            } else {
+              c.font = "bold " + s * 1.15 + "px " + FONT;
+              c.textAlign = "center";
+              c.fillStyle = type ? INK : "rgba(130,75,5,.9)";
+              c.fillText("$", 0, s * 0.42);
+              if (!type) {
+                c.fillStyle = "rgba(255,255,255,.55)";
+                c.fillText("$", -1.5, s * 0.42 - 2);
+              }
+            }
+            if (type == 1) {
+              c.fillStyle = INK;
+              [
+                [0.55, 0.5],
+                [0.7, 0.2],
+                [0.4, 0.72],
+              ].forEach((d) => {
+                c.beginPath();
+                c.arc(d[0] * s, d[1] * s, 2.4, 0, 7);
+                c.fill();
+              });
+            }
+            c.restore();
+          }
+          shine(x + o - s * w * 0.42, y - s * 0.5, s * w * 0.26, s * 0.12);
+          if (!ns) {
+            sd = 7;
+            L(x + s * 1.15, y - s * 0.9, x + s * 1.42, y - s * 1.15);
+            L(x + s * 1.3, y - s * 0.55, x + s * 1.65, y - s * 0.6);
+            L(x + s * 0.95, y - s * 1.25, x + s * 1.0, y - s * 1.6);
+          }
+        }
+        function ticket(
+          x,
+          y,
+          ta = "CAFÉ REWARD",
+          tb = "20%",
+          td = "OFF ANY COFFEE",
+        ) {
+          const W = 230,
+            H = 124;
+          c.save();
+          c.translate(x, y + Math.sin(T * 2) * 4);
+          c.rotate(Math.sin(T * 1.6) * 0.05);
+          shade(0, H / 2 + 22, W * 0.5, 10, 0.3);
+          rr(-W / 2 + 5, -H / 2 + 8, W, H, 16, "#cdbb8f");
+          const g = c.createLinearGradient(0, -H / 2, 0, H / 2);
+          g.addColorStop(0, CRM[0]);
+          g.addColorStop(1, CRM[1]);
+          rr(-W / 2, -H / 2, W, H, 16, g);
+          rr(-W / 2, -H / 2, W, 10, 8, MINT[1]);
+          c.fillStyle = BG;
+          [-1, 1].forEach((s) => {
+            c.beginPath();
+            c.arc((s * W) / 2, 0, 12, 0, 7);
+            c.fill();
+          });
+          c.strokeStyle = "rgba(20,20,20,.5)";
+          c.lineWidth = 2.5;
+          c.setLineDash([6, 6]);
+          c.beginPath();
+          c.moveTo(W * 0.15, -H / 2 + 18);
+          c.lineTo(W * 0.15, H / 2 - 12);
+          c.stroke();
+          c.setLineDash([]);
+          c.fillStyle = INK;
+          c.textAlign = "left";
+          c.font = "bold 11px " + FONT;
+          c.fillText(ta, -W / 2 + 22, -H / 2 + 32);
+          c.font = "bold " + (tb.length > 3 ? 36 : 52) + "px " + FONT;
+          c.fillText(tb, -W / 2 + 20, 14);
+          c.font = "bold 13px " + FONT;
+          c.fillText(td, -W / 2 + 22, 40);
+          blob(W * 0.34, 0, 26, 26, MINT);
+          shine(W * 0.34 - 9, -11, 8, 4);
+          sd = 3;
+          c.strokeStyle = INK;
+          L(W * 0.34 - 11, 1, W * 0.34 - 3, 10, 5);
+          L(W * 0.34 - 3, 10, W * 0.34 + 12, -9, 5);
+          c.restore();
+        }
+        function tag(x, y) {
+          c.save();
+          c.translate(x, y);
+          c.rotate(Math.sin(T * 2) * 0.1);
+          const q = [
+              [-44, 26],
+              [-20, 0],
+              [20, 0],
+              [44, 26],
+              [44, 200],
+              [-44, 200],
+            ],
+            p = (dx, dy) => {
+              c.beginPath();
+              q.forEach((a, i) =>
+                c[i ? "lineTo" : "moveTo"](a[0] + dx, a[1] + dy),
+              );
+              c.closePath();
+            };
+          shade(6, 206, 50, 9, 0.3);
+          c.fillStyle = MINT[2];
+          p(5, 6);
+          c.fill();
+          const g = c.createLinearGradient(-44, 0, 44, 200);
+          g.addColorStop(0, MINT[0]);
+          g.addColorStop(0.35, MINT[1]);
+          g.addColorStop(1, "#4fbf86");
+          c.fillStyle = g;
+          p(0, 0);
+          c.fill();
+          blob(0, 16, 8, 8, ["#9a8f73", "#6d6657", "#3a362b"]);
+          c.strokeStyle = INK;
+          c.lineWidth = 5;
+          c.lineCap = "round";
+          c.beginPath();
+          c.moveTo(0, 16);
+          c.quadraticCurveTo(-26, -20, 0, -34);
+          c.stroke();
+          c.textAlign = "center";
+          c.font = "bold 46px " + FONT;
+          c.fillStyle = "rgba(20,90,55,.6)";
+          c.fillText("20%", 1, 108);
+          c.fillStyle = CRM[0];
+          c.fillText("20%", -1, 106);
+          c.font = "bold 20px " + FONT;
+          c.fillStyle = INK;
+          c.fillText("OFF", 0, 140);
+          shine(-26, 60, 10, 5);
+          sd = 9;
+          spark(24, 168, 6);
+          c.restore();
+        }
+        function burst(x, y, tx = "%", ts = "DEAL") {
+          c.save();
+          c.translate(x, y + Math.sin(T * 2) * 4);
+          c.rotate(Math.sin(T * 1.3) * 0.12);
+          const N = 14,
+            pts = Array.from({ length: N * 2 }, (_, i) => {
+              const a = (i * Math.PI) / N,
+                d = i % 2 ? 70 : 86;
+              return [Math.cos(a) * d, Math.sin(a) * d];
+            }),
+            p = (dx, dy) => {
+              c.beginPath();
+              pts.forEach((a, i) =>
+                c[i ? "lineTo" : "moveTo"](a[0] + dx, a[1] + dy),
+              );
+              c.closePath();
+            };
+          shade(0, 98, 70, 9, 0.3);
+          c.fillStyle = GOLD[2];
+          p(3, 7);
+          c.fill();
+          const g = c.createRadialGradient(-26, -30, 6, 0, 0, 92);
+          g.addColorStop(0, GOLD[0]);
+          g.addColorStop(0.5, GOLD[1]);
+          g.addColorStop(1, "#d99a14");
+          c.fillStyle = g;
+          p(0, 0);
+          c.fill();
+          c.strokeStyle = "rgba(120,70,0,.45)";
+          c.lineWidth = 2.5;
+          c.setLineDash([5, 5]);
+          c.beginPath();
+          c.arc(0, 0, 56, 0, 7);
+          c.stroke();
+          c.setLineDash([]);
+          c.textAlign = "center";
+          c.fillStyle = INK;
+          c.font = "bold 48px " + FONT;
+          c.fillText(tx, 0, 8);
+          c.font = "bold 20px " + FONT;
+          c.fillText(ts, 0, 36);
+          shine(-38, -44, 16, 7);
+          c.restore();
+        }
+        function face(x, y, s) {
+          [-1, 1].forEach((d) => {
+            blob(x + d * 15 * s, y, 5.5 * s, 7 * s, ["#555", "#222", "#000"]);
+            shine(
+              x + d * 15 * s - 1.5 * s,
+              y - 2.5 * s,
+              1.8 * s,
+              1.8 * s,
+              0,
+              0.9,
+            );
+          });
+          c.fillStyle = "rgba(255,120,120,.42)";
+          [-1, 1].forEach((d) => {
+            c.beginPath();
+            c.ellipse(x + d * 28 * s, y + 11 * s, 8 * s, 5 * s, 0, 0, 7);
+            c.fill();
+          });
+          c.strokeStyle = INK;
+          c.lineWidth = 3;
+          c.lineCap = "round";
+          c.beginPath();
+          c.arc(x, y + 10 * s, 6 * s, 0.25, Math.PI - 0.25);
+          c.stroke();
+        }
+        function girl(x, y) {
+          y += Math.sin(T * 4) * 3;
+          const sw = Math.sin(T * 6) * 7;
+          shade(x, y + 90, 50, 9, 0.28);
+          blob(x - 14 + sw, y + 72, 10, 15, NAVY);
+          blob(x + 14 - sw, y + 72, 10, 15, NAVY);
+          blob(x - 14 + sw, y + 86, 13, 7, CRM);
+          blob(x + 14 - sw, y + 86, 13, 7, CRM);
+          blob(x + 46, y - 6, 13, 26, HAIR, -0.3);
+          blob(x, y - 22, 50, 52, HAIR);
+          blob(x, y + 36, 32, 36, MINT);
+          blob(x - 35, y + 38, 10, 19, MINT, 0.35);
+          blob(x + 35, y + 38, 10, 19, MINT, -0.35);
+          blob(x, y - 14, 46, 42, SK);
+          blob(x - 8, y - 48, 38, 17, HAIR, -0.12);
+          blob(x + 22, y - 42, 22, 18, HAIR, 0.4);
+          blob(x + 6, y - 74, 16, 14, HAIR);
+          face(x, y - 12, 1);
+          shine(x - 22, y - 38, 9, 4);
+          shine(x - 12, y - 76, 5, 3);
+        }
+        function boy(x, y) {
+          y += Math.sin(T * 4 + 1) * 3;
+          const sw = Math.sin(T * 6) * 7;
+          shade(x, y + 90, 50, 9, 0.28);
+          blob(x - 14 + sw, y + 72, 10, 15, NAVY);
+          blob(x + 14 - sw, y + 72, 10, 15, NAVY);
+          blob(x - 14 + sw, y + 86, 13, 7, CRM);
+          blob(x + 14 - sw, y + 86, 13, 7, CRM);
+          blob(x - 26, y + 36, 16, 30, MINT, 0.15);
+          blob(x, y + 36, 32, 36, CRM);
+          blob(x, y + 54, 18, 10, MINT);
+          blob(x - 35, y + 38, 10, 19, CRM, 0.35);
+          blob(x + 35, y + 38, 10, 19, CRM, -0.35);
+          blob(x, y - 14, 46, 42, SK);
+          blob(x, y - 42, 44, 22, HAIR);
+          [
+            [-30, -52, -0.6],
+            [-8, -62, -0.1],
+            [16, -60, 0.3],
+            [34, -46, 0.8],
+          ].forEach((s) => blob(x + s[0], y + s[1], 11, 17, HAIR, s[2]));
+          face(x, y - 10, 1);
+          shine(x - 22, y - 36, 9, 4);
+        }
+        function bag(x, y) {
+          y += Math.sin(T * 4 + 2) * 3;
+          const sw = Math.sin(T * 6) * 6;
+          shade(x, y + 92, 52, 9, 0.28);
+          c.strokeStyle = INK;
+          c.lineWidth = 7;
+          c.lineCap = "round";
+          c.beginPath();
+          c.arc(x, y - 38, 24, Math.PI, 0);
+          c.stroke();
+          L(x - 22, y + 60, x - 26 + sw, y + 86, 5);
+          L(x + 22, y + 60, x + 26 - sw, y + 86, 5);
+          blob(x - 30 + sw, y + 90, 12, 6, CRM);
+          blob(x + 30 - sw, y + 90, 12, 6, CRM);
+          c.strokeStyle = INK;
+          c.lineWidth = 4;
+          c.beginPath();
+          c.moveTo(x - 52, y + 10);
+          c.bezierCurveTo(x - 74, y + 4, x - 70, y + 30, x - 84, y + 22 + sw);
+          c.stroke();
+          c.beginPath();
+          c.moveTo(x + 52, y + 10);
+          c.bezierCurveTo(x + 74, y + 4, x + 70, y + 34, x + 84, y + 22 - sw);
+          c.stroke();
+          c.fillStyle = "#2a8a5c";
+          c.save();
+          c.translate(x + 4, y + 6);
+          rr(-52, -40, 104, 104, 22, "#2a8a5c");
+          c.restore();
+          const g = c.createLinearGradient(x - 52, y - 40, x + 40, y + 60);
+          g.addColorStop(0, MINT[0]);
+          g.addColorStop(0.4, MINT[1]);
+          g.addColorStop(1, "#4fbf86");
+          rr(x - 52, y - 40, 104, 104, 22, g);
+          rr(x - 52, y - 40, 104, 16, 10, CRM[1]);
+          shine(x - 34, y - 8, 12, 6);
+          face(x, y + 12, 0.9);
+          blob(x + 26, y + 46, 13, 13, GOLD);
+          c.fillStyle = INK;
+          c.font = "bold 16px " + FONT;
+          c.textAlign = "center";
+          c.fillText("%", x + 26, y + 52);
+        }
+
+        return {
+          setC: (x) => {
+            c = x;
+          },
+          setT: (v) => {
+            T = v;
+          },
+          coin,
+          ticket,
+          burst,
+          girl,
+          boy,
+          bag,
+          blob,
+          rr,
+          MINT,
+          NAVY,
+          FONT,
+          INK,
+        };
+      })();
+      const $ = (i) => document.getElementById(i),
+        W = 900,
+        H = 400,
+        GY = 330,
+        PY = 346,
+        SC = 0.75,
+        CS = 0.42,
+        U = 0.75,
+        SPEED = 148 * U,
+        G = 1400,
+        PK = [245, 325, 365].map((v) => v * U),
+        SP = 330,
+        X0 = 600;
+      const ORDER = [0, 2, 4, 3, 1, 6, 8, 9, 10, 11],
+        NS = ORDER.length,
+        CAFE = 4,
+        FIN = X0 + NS * SP + 150,
+        WW = FIN + 300,
+        TN = ["Basic", "Premium", "VIP"];
+      const D0 = () => ({ bal: 0, runs: 0, cps: [], ch: "girl" });
+      let st = D0();
+      try {
+        const s = JSON.parse(localStorage.getItem("dh4"));
+        if (s) st = Object.assign(st, s);
+      } catch (e) {}
+      const save = () => {
+        try {
+          localStorage.setItem("dh4", JSON.stringify(st));
+        } catch (e) {}
+      };
+      const cv = $("cv"),
+        g = cv.getContext("2d"),
+        ov = $("ov"),
+        S = $("st");
+      cv.width = 1800;
+      cv.height = 800;
+      const R = (a) => {
+        const t = Math.sin(a * 127.1 + 311.7) * 43758.5453;
+        return t - Math.floor(t);
+      };
+      const CL = Array.from({ length: 9 }, (_, i) => ({
+        x: R(i + 5) * (W + 400),
+        y: 20 + R(i + 9) * 110,
+        sc: 0.5 + R(i + 2) * 1.1,
+        s: i * 17 + 3,
+        sp: 5 + 12 * R(i + 7),
+      }));
+      const cache = [],
+        shopImg = (i) => {
+          if (cache[i]) return cache[i];
+          const o = document.createElement("canvas");
+          o.width = 640;
+          o.height = 680;
+          const x = o.getContext("2d");
+          x.setTransform(2, 0, 0, 2, 0, 0);
+          SHP.setC(x);
+          SHP.shopDraw(i);
+          return (cache[i] = o);
+        };
+      ORDER.forEach(shopImg);
+      function fit() {
+        const s = Math.min(innerWidth / W, innerHeight / H);
+        S.style.width = W * s + "px";
+        S.style.height = H * s + "px";
+        S.style.fontSize = Math.max(9, s * 14) + "px";
+      }
+      addEventListener("resize", fit);
+      fit();
+      let mode = "home",
+        cd = 3,
+        hp = 3,
+        score = 0,
+        lvl = 1,
+        rc = 0,
+        inv = 0,
+        got = new Set(),
+        geo = null,
+        CO = [],
+        MO = [],
+        GR = [],
+        cpn = null,
+        stopCh = null,
+        cam = 0,
+        lt = performance.now(),
+        gpa = 0,
+        gpb = 0;
+      const pl = { x: 140, y: PY, vy: 0, t: 0, jc: 0 },
+        keys = {},
+        tier = () => (st.bal >= 15001 ? 2 : st.bal >= 5001 ? 1 : 0),
+        isOn = () => ov.classList.contains("on"),
+        cpOn = () => cpn && cpn.alive && geo;
+      function hud() {
+        $("hp").textContent =
+          "♥".repeat(Math.max(0, hp)) + "♡".repeat(3 - Math.max(0, hp));
+        $("sc").textContent = score;
+        $("lv").textContent = lvl;
+        $("hc").textContent = st.bal;
+        $("tr").textContent = TN[tier()];
+        $("hn").textContent = st.cps.length;
+      }
+      let tt;
+      function toast(m, ms) {
+        const t = $("toast");
+        t.textContent = m;
+        t.classList.add("on");
+        clearTimeout(tt);
+        tt = setTimeout(() => t.classList.remove("on"), ms || 1800);
+      }
+      const show = (h) => {
+          ov.className = "on";
+          ov.innerHTML =
+            '<div class="box"><button class="x">✕</button>' + h + "</div>";
+          ov.querySelector(".x").onclick = hide;
+        },
+        hide = () => {
+          ov.className = "";
+          ov.innerHTML = "";
+          window.csKey = null;
+          if (mode === "challenge") {
+            if (stopCh) stopCh();
+            mode = "run";
+          }
+        };
+      function arc(n) {
+        const pts = [];
+        let h = 0,
+          vy = 0,
+          t = 0,
+          c = 0,
+          nx = 0;
+        const press = () => {
+          vy = Math.sqrt(2 * G * Math.max(PK[c] - h, 12));
+          c++;
+        };
+        press();
+        for (;;) {
+          t += 0.01;
+          vy -= G * 0.01;
+          h += vy * 0.01;
+          if (c < n && vy <= 0) press();
+          if (t >= nx) {
+            pts.push([t * SPEED, Math.max(0, h)]);
+            nx += 0.2;
+          }
+          if (h <= 0 && t > 0.1) break;
+        }
+        return pts;
+      }
+      function build() {
+        CO = [];
+        MO = [];
+        GR = [];
+        const seq = [1, 1, 1, 2, 2, 2, 3, 3, 3, 0, 2, 3, 1, 0, 3, 2, 1];
+        let x = 420,
+          i = 0;
+        while (x < FIN - 350) {
+          const k = seq[i++ % seq.length];
+          let w;
+          if (k === 0) {
+            for (let j = 0; j < 6; j++) CO.push({ x: x + j * 30, h: 0 });
+            w = 150;
+          } else {
+            const a = arc(k);
+            a.forEach((p) => CO.push({ x: x + p[0], h: p[1] }));
+            w = a[a.length - 1][0];
+            GR.push({ x, n: k });
+          }
+          MO.push({ x: x + w + 150 });
+          x += w + 300;
+        }
+        cpn = { x: X0 + CAFE * SP - 90, h: 150, alive: true };
+      }
+      function ask() {
+        geo = null;
+        if (!navigator.geolocation) {
+          geo = "demo";
+          return;
+        }
+        try {
+          navigator.geolocation.getCurrentPosition(
+            () => {
+              geo = "on";
+            },
+            () => {
+              geo = "demo";
+              toast("Location unavailable here: using a demo location", 3000);
+            },
+            { timeout: 3500 },
+          );
+        } catch (e) {
+          geo = "demo";
+        }
+      }
+      function beginRun() {
+        hp = 3;
+        score = 0;
+        lvl = 1;
+        rc = 0;
+        inv = 0;
+        got = new Set();
+        Object.assign(pl, { x: 140, y: PY, vy: 0, jc: 0, t: 0 });
+        build();
+        ask();
+        st.runs++;
+        save();
+        hud();
+        mode = "count";
+        cd = 3;
+        toast("Tap · ↑ · Space to jump (up to 3 jumps in the air)", 3500);
+      }
+      function jump() {
+        if (mode !== "run" || isOn() || pl.jc >= 3) return;
+        const h = PY - pl.y;
+        pl.vy = -Math.sqrt(2 * G * Math.max(PK[pl.jc] - h, 12));
+        pl.jc++;
+      }
+      function over(win) {
+        mode = "over";
+        show(
+          '<h2 style="text-align:center">' +
+            (win ? "Street complete!" : "Out of hearts") +
+            '</h2><p style="text-align:center">Score <b>' +
+            score +
+            "</b> · Level <b>" +
+            lvl +
+            "</b> · Coins this run <b>" +
+            rc +
+            '</b></p><p class="mut" style="text-align:center">Coin balance ' +
+            st.bal +
+            " · " +
+            TN[tier()] +
+            '</p><div class="row" style="justify-content:center"><button class="pri" id="ra">' +
+            (win ? "Run again" : "Retry") +
+            '</button><button id="rh">Home</button></div>',
+        );
+        ov.querySelector(".x").remove();
+        $("ra").onclick = () => {
+          hide();
+          beginRun();
+        };
+        $("rh").onclick = () => {
+          hide();
+          mode = "home";
+          start();
+        };
+      }
+      function pause() {
+        if (isOn() || (mode !== "run" && mode !== "count")) return;
+        show(
+          '<h2>Paused</h2><div class="row"><button class="pri" id="pr">Resume</button><button id="ph">Home</button></div>',
+        );
+        $("pr").onclick = hide;
+        $("ph").onclick = () => {
+          hide();
+          mode = "home";
+          start();
+        };
+      }
+      function openCh() {
+        if (!cpOn()) return;
+        cpn.alive = false;
+        challenge();
+      }
+      function tk(e, cp, dim) {
+        const x = e.getContext("2d");
+        x.setTransform(2, 0, 0, 2, 0, 0);
+        x.clearRect(0, 0, 260, 160);
+        AST.setC(x);
+        AST.setT(0);
+        x.globalAlpha = dim ? 0.5 : 1;
+        AST.ticket(130, 80, ...cp.tk);
+      }
+      function challenge() {
+        mode = "challenge";
+        ov.className = "on gm";
+        ov.innerHTML =
+          '<canvas id="gc" width="1800" height="800" style="touch-action:none"></canvas><button class="x2" id="cx">✕</button>';
+        $("cx").onclick = hide;
+        const c = $("gc"),
+          x = c.getContext("2d"),
+          TG = 500,
+          T0 = 45;
+        let items = [],
+          trail = [],
+          sc = 0,
+          t = T0,
+          sp = 0,
+          lp = null,
+          done = false,
+          last = performance.now(),
+          kk = 0,
+          cur = { x: 450, y: 240 },
+          pc = null,
+          bk = 0;
+        stopCh = () => {
+          done = true;
+        };
+        const pt = (e) => {
+          const r = c.getBoundingClientRect();
+          return {
+            x: ((e.clientX - r.left) * W) / r.width,
+            y: ((e.clientY - r.top) * H) / r.height,
+          };
+        };
+        const seg = (a, b, it) => {
+          const dx = b.x - a.x,
+            dy = b.y - a.y,
+            l = dx * dx + dy * dy || 1;
+          let u = ((it.x - a.x) * dx + (it.y - a.y) * dy) / l;
+          u = Math.max(0, Math.min(1, u));
+          return Math.hypot(a.x + u * dx - it.x, a.y + u * dy - it.y) < it.r;
+        };
+        const cut = (a, b) => {
+          items.forEach((it) => {
+            if (!it.dead && seg(a, b, it)) {
+              it.dead = 1;
+              it.pop = 8;
+              sc = Math.max(0, sc + (it.bad ? -25 : 50));
+            }
+          });
+          trail.push({ a, b, l: 1 });
+        };
+        c.onpointermove = (e) => {
+          const p = pt(e);
+          if (lp) cut(lp, p);
+          lp = p;
+        };
+        c.onpointerleave =
+          c.onpointerup =
+          c.onpointercancel =
+            () => (lp = null);
+        function f(now) {
+          if (done) return;
+          const d = Math.min(0.05, (now - last) / 1000);
+          last = now;
+          t -= d;
+          sp -= d;
+          const gp = (
+              navigator.getGamepads
+                ? [...navigator.getGamepads()].filter(Boolean)
+                : []
+            )[0],
+            b = (i) => gp && gp.buttons[i] && gp.buttons[i].pressed;
+          let dx = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0),
+            dy = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0),
+            a = !!keys.Enter;
+          if (gp) {
+            dx +=
+              (b(15) ? 1 : 0) -
+              (b(14) ? 1 : 0) +
+              (Math.abs(gp.axes[0]) > 0.3 ? gp.axes[0] : 0);
+            dy +=
+              (b(13) ? 1 : 0) -
+              (b(12) ? 1 : 0) +
+              (Math.abs(gp.axes[1]) > 0.3 ? gp.axes[1] : 0);
+            a = a || b(0) || b(2);
+            if (b(8) || b(1)) return hide();
+          }
+          cur.x = Math.max(0, Math.min(W, cur.x + dx * 520 * d));
+          cur.y = Math.max(0, Math.min(H, cur.y + dy * 520 * d));
+          if (a) {
+            if (pc) cut(pc, { x: cur.x, y: cur.y });
+            else cut({ x: cur.x - 30, y: cur.y }, { x: cur.x + 30, y: cur.y });
+            pc = { x: cur.x, y: cur.y };
+          } else pc = null;
+          if (sp <= 0) {
+            sp = 0.55;
+            for (let n = 0; n < 1 + (Math.random() < 0.35); n++) {
+              const px = 100 + Math.random() * 700;
+              items.push({
+                x: px,
+                y: 440,
+                vx: (450 - px) * 0.25 + (Math.random() - 0.5) * 80,
+                vy: -(520 + Math.random() * 300),
+                r: 36,
+                bad: Math.random() < 0.25,
+                k: kk++,
+                an: Math.random() * 6,
+                w: (Math.random() - 0.5) * 6,
+              });
+            }
+          }
+          items.forEach((it) => {
+            it.vy += 800 * d;
+            it.x += it.vx * d;
+            it.y += it.vy * d;
+            it.an += it.w * d;
+          });
+          items = items.filter(
+            (it) => it.y < 480 && !(it.dead && --it.pop < 0),
+          );
+          trail.forEach((s) => (s.l -= d * 4));
+          trail = trail.filter((s) => s.l > 0);
+          x.setTransform(2, 0, 0, 2, 0, 0);
+          AST.setC(x);
+          AST.setT(now / 1000);
+          x.fillStyle = "#f6efdc";
+          x.fillRect(0, 0, W, H);
+          items.forEach((it) => {
+            x.globalAlpha = it.dead ? 0.3 : 1;
+            x.save();
+            x.translate(it.x, it.y);
+            x.rotate(it.an);
+            AST.blob(
+              0,
+              0,
+              it.r * 0.72,
+              it.r,
+              it.bad
+                ? ["#7a6a62", "#3b302b", "#171110"]
+                : ["#e0a96d", "#a8622f", "#6b3a1c"],
+            );
+            x.strokeStyle = it.bad ? "#6a5a52" : "#f3d9b0";
+            x.lineWidth = 4;
+            x.lineCap = "round";
+            x.beginPath();
+            x.moveTo(0, -it.r * 0.8);
+            x.quadraticCurveTo(it.r * 0.5, 0, 0, it.r * 0.8);
+            x.stroke();
+            if (it.bad) {
+              x.fillStyle = "#e5483b";
+              x.beginPath();
+              x.arc(-it.r * 0.25, -it.r * 0.3, 3.5, 0, 7);
+              x.fill();
+            }
+            x.restore();
+          });
+          x.lineCap = "round";
+          trail.forEach((s) => {
+            x.globalAlpha = Math.max(0, s.l);
+            x.lineWidth = 7;
+            x.strokeStyle = "#141414";
+            x.beginPath();
+            x.moveTo(s.a.x, s.a.y);
+            x.lineTo(s.b.x, s.b.y);
+            x.stroke();
+          });
+          x.globalAlpha = 1;
+          x.strokeStyle = "#141414";
+          x.lineWidth = 2.5;
+          x.beginPath();
+          x.arc(cur.x, cur.y, 16, 0, 7);
+          x.moveTo(cur.x - 24, cur.y);
+          x.lineTo(cur.x - 8, cur.y);
+          x.moveTo(cur.x + 8, cur.y);
+          x.lineTo(cur.x + 24, cur.y);
+          x.moveTo(cur.x, cur.y - 24);
+          x.lineTo(cur.x, cur.y - 8);
+          x.moveTo(cur.x, cur.y + 8);
+          x.lineTo(cur.x, cur.y + 24);
+          x.stroke();
+          x.fillStyle = "#f6efdc";
+          x.fillRect(0, 0, W, 76);
+          x.fillStyle = "#141414";
+          x.font = "bold 22px " + AST.FONT;
+          x.textAlign = "left";
+          x.fillText("Score " + sc + " / " + TG, 20, 30);
+          x.textAlign = "right";
+          x.fillText(Math.max(0, Math.ceil(t)) + "s", W - 70, 30);
+          x.textAlign = "center";
+          x.font = "bold 15px " + AST.FONT;
+          x.fillText("Café Luna · coffee bean challenge", W / 2, 30);
+          x.fillStyle = "#fffdf5";
+          x.fillRect(20, 38, W - 40, 16);
+          x.fillStyle = "#76d9a0";
+          x.fillRect(22, 40, (W - 44) * Math.min(1, sc / TG), 12);
+          x.lineWidth = 3;
+          x.strokeStyle = "#141414";
+          x.strokeRect(20, 38, W - 40, 16);
+          x.fillStyle = "#f6c744";
+          x.fillRect(20, 61, (W - 40) * Math.max(0, t / T0), 6);
+          x.lineWidth = 2;
+          x.strokeRect(20, 61, W - 40, 6);
+          if (T0 - t < 3) {
+            x.globalAlpha = Math.min(1, 3 - (T0 - t));
+            x.fillStyle = "#141414";
+            x.font = "bold 24px " + AST.FONT;
+            x.fillText("Slice the beans · avoid the burnt ones", W / 2, 120);
+            x.globalAlpha = 1;
+          }
+          if (sc >= TG) return end(true);
+          if (t <= 0) return end(false);
+          requestAnimationFrame(f);
+        }
+        function end(win) {
+          done = true;
+          stopCh = null;
+          let cp;
+          if (win) {
+            const pct = [15, 20, 25][(st.runs - 1) % 3] + 5 * tier();
+            cp = {
+              id: "c" + Date.now(),
+              tk: ["CAFÉ LUNA", pct + "%", "OFF ANY COFFEE"],
+              exp: new Date(Date.now() + 30 * 864e5).toLocaleDateString(
+                "en-GB",
+              ),
+              used: false,
+            };
+            st.cps.push(cp);
+            save();
+            hud();
+          }
+          if (win) {
+            show(
+              '<h2 style="text-align:center">Coupon unlocked!</h2><canvas class="tk" id="tk" width="520" height="320"></canvas><p class="mut" style="text-align:center">Valid until ' +
+                cp.exp +
+                ' · saved automatically</p><div class="row" style="justify-content:center"><button class="pri" id="r1">Back to street</button></div>',
+            );
+            tk($("tk"), cp);
+            $("r1").onclick = hide;
+          } else {
+            show(
+              "<h2>Time’s up</h2><p>Score " +
+                sc +
+                " / " +
+                TG +
+                '. Try again?</p><div class="row"><button class="pri" id="r1">Replay</button><button id="r2">Back to street</button></div>',
+            );
+            $("r1").onclick = challenge;
+            $("r2").onclick = hide;
+          }
+        }
+        requestAnimationFrame(f);
+      }
+      function wallet() {
+        show(
+          "<h2>My Coupons</h2>" +
+            (st.cps.length
+              ? st.cps
+                  .map(
+                    (c, i) =>
+                      '<div><canvas class="tk" data-i="' +
+                      i +
+                      '" width="520" height="320"></canvas>' +
+                      (c.used
+                        ? '<p class="mut" style="text-align:center">Used</p>'
+                        : '<div class="row" style="justify-content:center"><button data-u="' +
+                          i +
+                          '">Use</button></div>') +
+                      "</div>",
+                  )
+                  .join("")
+              : '<p class="mut">No coupons yet. Catch the coupon on the street.</p>'),
+        );
+        ov.querySelectorAll("canvas[data-i]").forEach((e) =>
+          tk(e, st.cps[e.dataset.i], st.cps[e.dataset.i].used),
+        );
+        ov.querySelectorAll("[data-u]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              st.cps[b.dataset.u].used = true;
+              save();
+              wallet();
+            }),
+        );
+      }
+      function start() {
+        show(
+          '<h2 style="text-align:center;font-size:2em;margin:.1em 0">DEAL HUNTER</h2><p class="mut" style="text-align:center;margin:0">⬅ Swipe ➡ to browse · Tap to select</p><canvas id="cs" width="1120" height="560" style="touch-action:pan-y;width:100%;max-width:30em;display:block;margin:0 auto;cursor:grab"></canvas><div class="row" style="justify-content:center;margin-top:.2em"><button class="pri" id="sp" disabled>Start Playing</button></div>',
+        );
+        ov.querySelector(".x").remove();
+        const NM = ["girl", "boy", "bag"],
+          LB = ["Girl explorer", "Boy explorer", "Bag buddy"],
+          c = $("cs"),
+          x = c.getContext("2d"),
+          SPC = 190;
+        let pos = Math.max(0, NM.indexOf(st.ch)),
+          tgt = pos,
+          state = "UNSELECTED",
+          sel = -1,
+          lock = 0,
+          drag = null,
+          conf = false;
+        const ci = () => Math.max(0, Math.min(2, Math.round(tgt))),
+          go = (n) => {
+            n = Math.max(0, Math.min(2, n));
+            if (n !== tgt) {
+              tgt = n;
+              sel = -1;
+              state = "SWIPING";
+              lock = performance.now() + 400;
+            }
+          },
+          pick = () => {
+            if (
+              state === "SWIPING" ||
+              state === "CONFIRMED" ||
+              performance.now() < lock
+            )
+              return;
+            sel = ci();
+            state = "SELECTED";
+          },
+          lx = (e) => {
+            const r = c.getBoundingClientRect();
+            return ((e.clientX - r.left) * 560) / r.width;
+          };
+        c.onpointerdown = (e) => {
+          if (conf) return;
+          c.setPointerCapture(e.pointerId);
+          drag = {
+            x: e.clientX,
+            y: e.clientY,
+            t: performance.now(),
+            p: pos,
+            m: false,
+          };
+        };
+        c.onpointermove = (e) => {
+          if (!drag) return;
+          const dx = e.clientX - drag.x,
+            dy = e.clientY - drag.y;
+          if (!drag.m && Math.abs(dx) >= 10 && Math.abs(dx) > Math.abs(dy)) {
+            drag.m = true;
+            state = "SWIPING";
+            sel = -1;
+          }
+          if (drag.m)
+            pos = Math.max(
+              -0.3,
+              Math.min(
+                2.3,
+                drag.p - (dx * 560) / c.getBoundingClientRect().width / SPC,
+              ),
+            );
+        };
+        c.onpointerup = (e) => {
+          if (!drag) return;
+          const d = drag;
+          drag = null;
+          const now = performance.now();
+          if (d.m) {
+            tgt = Math.max(0, Math.min(2, Math.round(pos)));
+            lock = now + 400;
+            state = "SWIPING";
+          } else if (
+            now - d.t < 350 &&
+            now >= lock &&
+            state !== "CONFIRMED" &&
+            state !== "SWIPING"
+          ) {
+            const X = lx(e);
+            if (X < 70) go(ci() - 1);
+            else if (X > 490) go(ci() + 1);
+            else
+              for (let i = 0; i < 3; i++)
+                if (Math.abs(X - (280 + (i - pos) * SPC)) < 75) {
+                  if (i === ci()) pick();
+                  else go(i);
+                  break;
+                }
+          }
+        };
+        c.onpointercancel = () => {
+          drag = null;
+          tgt = ci();
+          state = "SWIPING";
+        };
+        $("sp").onclick = () => {
+          if (state !== "SELECTED" || conf) return;
+          conf = true;
+          state = "CONFIRMED";
+          $("sp").disabled = true;
+          $("sp").textContent = "Starting…";
+          setTimeout(() => {
+            st.ch = NM[sel];
+            save();
+            hide();
+            beginRun();
+          }, 400);
+        };
+        window.csKey = (k, e) => {
+          if (conf) return true;
+          if (k === "ArrowLeft") {
+            go(ci() - 1);
+            return true;
+          }
+          if (k === "ArrowRight") {
+            go(ci() + 1);
+            return true;
+          }
+          if (k === "Enter" || k === " ") {
+            if (!e.repeat) {
+              if (state === "SELECTED") $("sp").click();
+              else pick();
+            }
+            return true;
+          }
+          return k === "ArrowUp" || k === "ArrowDown";
+        };
+        window.__cs = () => ({ state, sel, tgt, pos: +pos.toFixed(2), conf });
+        (function f(now) {
+          if (!document.body.contains(c)) return;
+          if (!drag) {
+            const d = tgt - pos;
+            pos = Math.abs(d) < 0.004 ? tgt : pos + d * 0.22;
+            if (pos === tgt && state === "SWIPING" && performance.now() >= lock)
+              state = sel === tgt ? "SELECTED" : "UNSELECTED";
+          }
+          $("sp").disabled = conf || state !== "SELECTED";
+          x.setTransform(2, 0, 0, 2, 0, 0);
+          x.clearRect(0, 0, 560, 280);
+          AST.setC(x);
+          AST.setT(0);
+          [0, 1, 2]
+            .sort((a, b) => Math.abs(b - pos) - Math.abs(a - pos))
+            .forEach((i) => {
+              const d = i - pos,
+                ad = Math.min(1, Math.abs(d));
+              if (Math.abs(d) > 1.7) return;
+              const cx = 280 + d * SPC,
+                s = 0.95 - 0.4 * ad;
+              x.save();
+              x.globalAlpha = 1 - 0.6 * ad;
+              if (i === sel && state !== "SWIPING") {
+                x.strokeStyle = "#141414";
+                x.lineWidth = 3;
+                x.setLineDash([9, 7]);
+                x.beginPath();
+                x.arc(cx, 150, 104, 0, 7);
+                x.stroke();
+                x.setLineDash([]);
+              }
+              x.translate(cx, 236);
+              x.scale(s, s);
+              AST[NM[i]](0, -93);
+              x.restore();
+            });
+          x.fillStyle = "#141414";
+          x.font = "bold 18px " + AST.FONT;
+          x.textAlign = "center";
+          x.globalAlpha = 1;
+          x.fillText(LB[Math.max(0, Math.min(2, Math.round(pos)))], 280, 272);
+          x.font = "bold 40px " + AST.FONT;
+          x.globalAlpha = 0.55;
+          x.fillText("‹", 26, 160);
+          x.fillText("›", 534, 160);
+          x.globalAlpha = 1;
+          if (state === "SELECTED" || state === "CONFIRMED") {
+            AST.rr(237, 9, 92, 26, 10, "#141414");
+            AST.rr(234, 6, 92, 26, 10, "#76d9a0");
+            x.fillStyle = "#141414";
+            x.font = "bold 14px " + AST.FONT;
+            x.fillText("✓ Selected", 280, 24);
+          }
+          requestAnimationFrame(f);
+        })(0);
+      }
+      function mon(x, y, t, k) {
+        const sq = 1 + Math.sin(t * 6 + k) * 0.07;
+        g.save();
+        g.translate(x, y);
+        g.scale(1 / sq, sq);
+        AST.blob(-8, -3, 8, 5, ["#6e5aa8", "#4b3a8c", "#2c2158"]);
+        AST.blob(8, -3, 8, 5, ["#6e5aa8", "#4b3a8c", "#2c2158"]);
+        AST.blob(0, -19, 20, 18, ["#c9b8f2", "#8a6fd6", "#4b3a8c"]);
+        AST.blob(-7, -23, 5.5, 6.5, ["#fff", "#fff", "#ddd"]);
+        AST.blob(7, -23, 5.5, 6.5, ["#fff", "#fff", "#ddd"]);
+        g.fillStyle = "#141414";
+        g.beginPath();
+        g.arc(-6, -22, 2.4, 0, 7);
+        g.arc(8, -22, 2.4, 0, 7);
+        g.fill();
+        g.strokeStyle = "#141414";
+        g.lineWidth = 3;
+        g.lineCap = "round";
+        g.beginPath();
+        g.moveTo(-14, -32);
+        g.lineTo(-3, -28);
+        g.moveTo(14, -32);
+        g.lineTo(3, -28);
+        g.stroke();
+        g.restore();
+      }
+      function update(d) {
+        pl.x += SPEED * d;
+        pl.t += d * 8;
+        pl.vy += G * d;
+        pl.y += pl.vy * d;
+        if (pl.y >= PY) {
+          pl.y = PY;
+          pl.vy = 0;
+          pl.jc = 0;
+        }
+        if (inv > 0) inv -= d;
+        const h = PY - pl.y;
+        CO.forEach((c, i) => {
+          if (
+            !got.has(i) &&
+            Math.abs(c.x - pl.x) < 26 &&
+            Math.abs(PY - c.h - pl.y) < 30
+          ) {
+            got.add(i);
+            st.bal++;
+            score += 100;
+            rc++;
+            const L = 1 + Math.floor(score / 500);
+            if (L > lvl) {
+              lvl = L;
+              toast("Level " + L + "!");
+            }
+            save();
+            hud();
+          }
+        });
+        if (inv <= 0)
+          for (const m of MO)
+            if (Math.abs(pl.x - m.x) < 24 && h < 30) {
+              hp--;
+              inv = 1.6;
+              hud();
+              if (hp <= 0) return over(false);
+              break;
+            }
+        if (
+          cpOn() &&
+          Math.abs(pl.x - cpn.x) < 34 &&
+          Math.abs(PY - cpn.h - pl.y) < 44
+        )
+          return openCh();
+        if (pl.x >= FIN) over(true);
+      }
+      function loop(now) {
+        const d = Math.min(0.05, (now - lt) / 1000);
+        lt = now;
+        const gp = (
+          navigator.getGamepads
+            ? [...navigator.getGamepads()].filter(Boolean)
+            : []
+        )[0];
+        if (gp) {
+          const a = gp.buttons[0] && gp.buttons[0].pressed,
+            b = gp.buttons[9] && gp.buttons[9].pressed;
+          if (a && !gpa) jump();
+          if (b && !gpb) pause();
+          gpa = a;
+          gpb = b;
+        }
+        if (!isOn()) {
+          if (mode === "count") {
+            cd -= d;
+            if (cd <= 0) mode = "run";
+          } else if (mode === "run") update(d);
+        }
+        draw(now);
+        requestAnimationFrame(loop);
+      }
+      function draw(now) {
+        const t = now / 1000,
+          INK = "#141414";
+        g.setTransform(2, 0, 0, 2, 0, 0);
+        cam = Math.max(0, Math.min(WW - W, pl.x - 250));
+        g.fillStyle = "#f6efdc";
+        g.fillRect(0, 0, W, H);
+        SHP.setC(g);
+        AST.setC(g);
+        AST.setT(t);
+        g.lineCap = "round";
+        g.lineJoin = "round";
+        g.strokeStyle = INK;
+        CL.forEach((o) => {
+          const Lw = W + 400,
+            x =
+              ((((o.x - t * o.sp - cam * (0.04 + 0.1 * o.sc)) % Lw) + Lw) %
+                Lw) -
+              200;
+          g.globalAlpha = 0.35 + (0.5 * (o.sc - 0.5)) / 1.1;
+          SHP.seed(o.s);
+          SHP.cloud(x, o.y, o.sc);
+        });
+        g.globalAlpha = 0.28;
+        for (let k = -1; k < 12; k++) {
+          const n = Math.floor((cam * 0.25) / 110) + k,
+            x = n * 110 - cam * 0.25,
+            h = 90 + ((((n * 37) % 5) + 5) % 5) * 18;
+          SHP.seed(n + 900);
+          SHP.B(x, GY - h, 80, h, "#f6efdc", 4);
+        }
+        g.globalAlpha = 0.75;
+        for (let k = -1; k < 8; k++) {
+          const n = Math.floor((cam * 0.55) / 150) + k,
+            x = n * 150 - cam * 0.55;
+          SHP.seed(n + 300);
+          if (((n % 3) + 3) % 3) {
+            SHP.L(x + 30, GY, x + 30, GY - 60, 6);
+            SHP.E(x + 30, GY - 86, 30, 28, SHP.COL.m, 5);
+          } else {
+            SHP.L(x, GY, x, GY - 100, 5);
+            SHP.E(x, GY - 106, 9, 9, SHP.COL.b, 4);
+          }
+        }
+        g.globalAlpha = 1;
+        g.fillStyle = "#e6dcc0";
+        g.fillRect(0, GY, W, H - GY);
+        g.fillStyle = "#d9ceae";
+        g.fillRect(0, GY + 30, W, H);
+        g.strokeStyle = "#bfb18a";
+        g.lineWidth = 3;
+        for (let k = -1; k < 10; k++) {
+          const x = k * 110 - (cam % 110);
+          g.beginPath();
+          g.moveTo(x, GY + 62);
+          g.lineTo(x + 50, GY + 62);
+          g.stroke();
+        }
+        g.strokeStyle = INK;
+        SHP.seed(5);
+        SHP.L(0, GY, W, GY, 5);
+        for (let k = 0; k < NS; k++) {
+          const cx = X0 + k * SP - cam;
+          if (cx < -220 || cx > W + 220) continue;
+          g.drawImage(
+            shopImg(ORDER[k]),
+            cx - 160 * SC,
+            GY - 300 * SC,
+            320 * SC,
+            340 * SC,
+          );
+        }
+        const fx = FIN - cam;
+        if (fx > -90 && fx < W + 90) {
+          g.strokeStyle = INK;
+          SHP.seed(31);
+          SHP.L(fx - 60, GY + 6, fx - 60, GY - 150, 6);
+          SHP.L(fx + 60, GY + 6, fx + 60, GY - 150, 6);
+          SHP.B(fx - 66, GY - 150, 132, 40, "#76d9a0", 5);
+          g.fillStyle = INK;
+          g.font = "bold 22px " + AST.FONT;
+          g.textAlign = "center";
+          g.fillText("FINISH", fx, GY - 122);
+        }
+        if (cpOn()) {
+          const bx = cpn.x - cam,
+            by = PY - 30 - cpn.h + Math.sin(t * 3) * 6;
+          if (bx > -70 && bx < W + 70) {
+            const q = (t * 1.2) % 1;
+            g.globalAlpha = 1 - q;
+            g.strokeStyle = INK;
+            g.lineWidth = 3;
+            g.beginPath();
+            g.arc(bx, by, 30 + q * 20, 0, 7);
+            g.stroke();
+            g.globalAlpha = 1;
+            g.save();
+            g.translate(bx, by);
+            g.scale(0.36, 0.36);
+            AST.burst(0, 0, "%", "DEAL");
+            g.restore();
+          }
+        }
+        CO.forEach((c, i) => {
+          const x = c.x - cam;
+          if (got.has(i) || x < -30 || x > W + 30) return;
+          AST.coin(x, PY - 30 - c.h, 12, 0, i);
+        });
+        MO.forEach((m, i) => {
+          const x = m.x - cam;
+          if (x > -40 && x < W + 40) mon(x, PY, t, i);
+        });
+        if (inv <= 0 || Math.floor(inv * 10) % 2 === 0) {
+          AST.setT(pl.t);
+          g.save();
+          g.translate(pl.x - cam, pl.y);
+          g.scale(CS, CS);
+          AST[st.ch](0, -93);
+          g.restore();
+          AST.setT(t);
+        }
+        if (mode === "count") {
+          g.fillStyle = INK;
+          g.font = "bold 120px " + AST.FONT;
+          g.textAlign = "center";
+          g.fillText(cd > 0 ? Math.ceil(cd) : "GO!", W / 2, H / 2 + 30);
+        }
+        const fb = ["#9be3b9", "#5fc78d", "#2f9f6c"];
+        for (let k = 0; k < 5; k++) {
+          const x = ((((k * 420 - cam * 1.4) % 2100) + 2100) % 2100) - 200;
+          AST.blob(x, H + 12, 80, 42, fb);
+          AST.blob(x + 64, H + 16, 52, 28, fb);
+        }
+      }
+      ov.onclick = (e) => {
+        if (e.target === ov && ov.querySelector(".x")) hide();
+      };
+      $("bcp").onclick = wallet;
+      $("bps").onclick = pause;
+      const jb = $("jb");
+      jb.tabIndex = -1;
+      jb.onfocus = () => jb.blur();
+      jb.onpointerdown = (e) => {
+        e.preventDefault();
+        jump();
+      };
+      cv.onpointerdown = (e) => {
+        if (isOn() || mode !== "run") return;
+        const r = cv.getBoundingClientRect(),
+          mx = ((e.clientX - r.left) * W) / r.width,
+          my = ((e.clientY - r.top) * H) / r.height;
+        if (
+          cpOn() &&
+          Math.hypot(mx - (cpn.x - cam), my - (PY - 30 - cpn.h)) < 60
+        ) {
+          openCh();
+          return;
+        }
+        jump();
+      };
+      addEventListener(
+        "keydown",
+        (e) => {
+          const k = e.key.length > 1 ? e.key : e.key.toLowerCase();
+          if (
+            [
+              "ArrowLeft",
+              "ArrowRight",
+              "ArrowUp",
+              "ArrowDown",
+              " ",
+              "Enter",
+            ].includes(k)
+          )
+            e.preventDefault();
+          if (e.shiftKey && k === "r") {
+            st = D0();
+            save();
+            hide();
+            mode = "home";
+            start();
+            hud();
+          }
+          if (e.shiftKey && k === "b") {
+            st.bal += 5000;
+            save();
+            hud();
+            toast("+5000 coins (test)");
+          }
+          if (k === "Escape") {
+            if (ov.classList.contains("gm")) hide();
+            else if (isOn()) {
+              if (ov.querySelector(".x")) hide();
+            } else pause();
+            return;
+          }
+          if (window.csKey && window.csKey(k, e)) return;
+          if (
+            k === "Enter" &&
+            !e.repeat &&
+            isOn() &&
+            !ov.classList.contains("gm")
+          ) {
+            const p = ov.querySelector("button.pri:not(:disabled)");
+            if (p) p.click();
+          }
+          if (!e.repeat && (k === " " || k === "ArrowUp" || k === "w")) jump();
+          keys[e.key.length > 1 ? e.key : k] = true;
+        },
+        true,
+      );
+      addEventListener(
+        "keyup",
+        (e) => {
+          keys[e.key.length > 1 ? e.key : e.key.toLowerCase()] = false;
+        },
+        true,
+      );
+      addEventListener(
+        "pointerdown",
+        () => {
+          window.focus();
+          S.focus();
+        },
+        true,
+      );
+      S.tabIndex = 0;
+      S.style.outline = "none";
+      window.focus();
+      hud();
+      start();
+      requestAnimationFrame(loop);
+    </script>
+  </body>
+</html>

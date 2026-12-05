@@ -1,0 +1,408 @@
+/* All welcome-page styling stays isolated under #welcome. */
+#welcome[hidden] { display: none !important; }
+
+#welcome {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: clamp(16px, 3vh, 32px) clamp(16px, 4vw, 40px);
+  padding-top: max(20px, calc(env(safe-area-inset-top, 0px) + 12px));
+  padding-bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  background: #efe7d2 url("../assets/09_bg/bg-onbording-horizontal.svg") center / cover no-repeat;
+  color: #141414;
+  text-align: center;
+}
+
+#welcome .onboarding-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+}
+
+#welcome .onboarding-brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(5px, .7vw, 9px);
+  min-width: 0;
+  color: #4f4b3b;
+  font-family: "Sour Gummy", sans-serif;
+  font-size: clamp(15px, 1.3vw, 22px);
+  font-weight: 600;
+  line-height: 1;
+  text-align: left;
+}
+
+#welcome .onboarding-brand img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+
+#welcome .onboarding-brand b {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  color: #4a5240;
+  font-family: "Sour Gummy", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .06em;
+}
+
+#welcome .welcome-lead {
+  margin: 0;
+  color: #f4f7ec;
+  font-family: "Sour Gummy", sans-serif;
+  font-size: clamp(1.35rem, 3.2vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  -webkit-text-stroke: 2px #424d38;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 rgba(50, 60, 42, .35);
+  text-align: center;
+}
+
+#welcome .welcome-lead.lead-portrait { display: none; }
+#welcome .welcome-lead.lead-landscape { display: block; }
+
+#welcome .onboarding-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  width: 100%;
+  max-width: 1120px;
+  margin: auto;
+}
+
+#welcome .onboarding-characters {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vh, 28px);
+}
+
+#welcome .onboarding-headings {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+#welcome #characterTitle {
+  margin: 0;
+  color: #f4f7ec;
+  font-family: "Sour Gummy", sans-serif;
+  font-size: clamp(.95rem, 1.8vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  -webkit-text-stroke: 2px #424d38;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 rgba(50, 60, 42, .35);
+  opacity: .85;
+  text-align: center;
+}
+
+#welcome #characterCarousel {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+#welcome #characterTrack {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+}
+
+#welcome #characterTrack::before,
+#welcome #characterTrack::after {
+  display: none !important;
+  content: none !important;
+}
+
+#welcome .character-card {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+#welcome .character-card.is-left { order: 1; }
+#welcome .character-card.is-center { order: 2; z-index: 2; filter: none; opacity: 1; }
+#welcome .character-card.is-right { order: 3; }
+
+#welcome .character-card.is-left,
+#welcome .character-card.is-right {
+  z-index: 1;
+  filter: blur(2.5px);
+  opacity: .78;
+  margin: 0 -14px;
+}
+
+#welcome .character-card .character-art {
+  display: block;
+  width: clamp(115px, 22vh, 185px);
+  height: clamp(115px, 22vh, 185px);
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+#welcome .character-card.is-center .character-art {
+  width: clamp(190px, 36vh, 300px);
+  height: clamp(190px, 36vh, 300px);
+}
+
+#welcome .onboarding-actions {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vh, 28px);
+}
+
+#welcome #startGame {
+  width: min(100%, 360px);
+  height: clamp(50px, 7vh, 62px);
+  margin: 0;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: #2f9f6c;
+  color: #141414;
+  font-family: "Sour Gummy", sans-serif;
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+#welcome #swipeHint {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  margin: 0;
+  color: #89939c;
+  font-size: clamp(11px, 1.4vw, 16px);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+#welcome #swipeHint .gesture-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid rgba(115, 125, 133, .25);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .1);
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+
+#welcome #swipeHint kbd {
+  display: inline-grid;
+  min-width: 26px;
+  height: 23px;
+  place-items: center;
+  padding: 0 5px;
+  border: 1px solid rgba(115, 125, 133, .25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .2);
+  color: inherit;
+  font: 700 11px/1 system-ui, sans-serif;
+}
+
+#welcome .gesture-pill.touch-swipe,
+#welcome .gesture-pill.touch-tap { display: none; }
+
+#welcome .gesture-pill.keyboard-choose,
+#welcome .gesture-pill.keyboard-start { display: inline-flex; }
+
+/* ====== 欢迎页（#welcome）最终响应式精确锁死规范 ====== */
+
+/* 1. 恢复 H1 立体字间距与柔和质感，避免字母粘连与刺眼纯白 */
+#welcome .welcome-lead {
+  font-family: 'Sour Gummy', sans-serif !important;
+  color: #dfe6d1 !important;
+  -webkit-text-stroke: 1.5px #4e5943 !important;
+  paint-order: stroke fill !important;
+  letter-spacing: 0.05em !important;
+  line-height: 1.2 !important;
+}
+
+/* 2. 副标题 Choose Your Character 恢复干净简洁的实心深灰色字体（去掉空心描边） */
+#welcome #characterTitle {
+  font-family: 'Sour Gummy', sans-serif !important;
+  color: #5c6356 !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* 3. 限制所有屏幕下 CTA 按钮与操作提示的最大宽度（彻底解决 iPad 竖屏按钮拉成通栏巨条的问题） */
+#welcome .cta-button,
+#welcome #startBtn,
+#welcome button[class*="start"] {
+  width: 100% !important;
+  max-width: 360px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+#welcome .controls-hint,
+#welcome [class*="hint-grid"],
+#welcome [class*="controls"] {
+  width: 100% !important;
+  max-width: 360px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* 4. 解除 #characterTrack 宽度截断，防止横屏/iPad 两侧角色被挤出屏幕 */
+#welcome #characterTrack {
+  width: 100% !important;
+  max-width: none !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+
+#welcome .character-card {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+}
+
+/* 5. 横屏与桌面宽屏（orientation: landscape）：比例协调，两侧配角紧贴不溢出 */
+@media (orientation: landscape) {
+  #welcome .onboarding-main {
+    grid-template-columns: 1.1fr 0.9fr !important;
+    max-width: 1140px !important;
+    width: 100% !important;
+    margin: auto !important;
+    gap: clamp(20px, 4vw, 48px) !important;
+  }
+  #welcome .is-center canvas {
+    width: clamp(230px, 44vh, 360px) !important;
+    height: clamp(230px, 44vh, 360px) !important;
+  }
+  #welcome .is-left canvas,
+  #welcome .is-right canvas {
+    width: clamp(135px, 26vh, 210px) !important;
+    height: clamp(135px, 26vh, 210px) !important;
+  }
+  #welcome .is-left,
+  #welcome .is-right {
+    margin: 0 clamp(-36px, -3vw, -18px) !important;
+  }
+}
+
+/* 6. 竖屏（orientation: portrait，兼容手机与 iPad 竖屏） */
+@media (orientation: portrait) {
+  #welcome .is-center canvas {
+    width: clamp(250px, 48vw, 340px) !important;
+    height: clamp(250px, 48vw, 340px) !important;
+  }
+  #welcome .is-left canvas,
+  #welcome .is-right canvas {
+    width: clamp(145px, 28vw, 200px) !important;
+    height: clamp(145px, 28vw, 200px) !important;
+  }
+  #welcome .is-left,
+  #welcome .is-right {
+    margin: 0 -24px !important;
+  }
+}
+
+/* ====== 仅修复横屏（landscape）角色间距与 Logo 左边距 ====== */
+@media (orientation: landscape) {
+  /* 1. 消除左上角 Logo 多余左边距，与顶部主标题左右边缘严格对齐 */
+  #welcome .onboarding-header,
+  #welcome header {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 100% !important;
+    max-width: 1140px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-content: space-between !important;
+  }
+  #welcome .onboarding-brand {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  /* 2. 用 transform 强行把左右两个小人拉向中间主角肩部（彻底离开右侧按钮） */
+  #welcome #characterTrack {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    max-width: 100% !important;
+    gap: 0 !important;
+  }
+
+  #welcome .is-center {
+    position: relative !important;
+    z-index: 3 !important;
+  }
+  #welcome .is-center canvas {
+    width: clamp(230px, 46vh, 340px) !important;
+    height: clamp(230px, 46vh, 340px) !important;
+  }
+
+  /* 左侧配角向右边主角靠拢 */
+  #welcome .is-left {
+    position: relative !important;
+    z-index: 1 !important;
+    transform: translateX(35%) !important;
+  }
+  /* 右侧配角向左边主角靠拢，彻底远离右侧按钮区 */
+  #welcome .is-right {
+    position: relative !important;
+    z-index: 1 !important;
+    transform: translateX(-35%) !important;
+  }
+  #welcome .is-left canvas,
+  #welcome .is-right canvas {
+    width: clamp(135px, 27vh, 200px) !important;
+    height: clamp(135px, 27vh, 200px) !important;
+  }
+}

@@ -1,0 +1,822 @@
+/* ==========================================================================
+   DEAL HUNTER — Components Stylesheet (Clean & Deduplicated)
+   包含：帮助弹窗、全屏 Profile、全屏 My Tickets、QR 核销弹窗 & 无白框结算画面
+   ========================================================================== */
+
+/* --- 1. 帮助说明弹窗 --- */
+.level-help {
+  width: 24px;
+  height: 24px;
+  min-height: 24px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  font-size: 12px !important;
+}
+
+.help-level {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f6eed9;
+  font-weight: 700;
+}
+
+.help-content {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+
+.help-content p {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.help-content .welcome-controls {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  margin: 12px 0 0;
+  overflow: hidden;
+}
+
+.help-content .welcome-controls > div {
+  justify-content: flex-start;
+}
+
+
+/* --- 2. 全屏 Profile 个人中心 --- */
+#overlay.profile-panel {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+  background: #f5f2e8;
+  backdrop-filter: none;
+}
+
+#overlay.profile-panel .profile-dialog {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100dvh;
+  max-height: none !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  border: 0;
+  border-radius: 0;
+  background: #f5f2e8;
+  box-shadow: none;
+  text-align: left !important;
+}
+
+#overlay.profile-panel .profile-page {
+  width: 100%;
+  min-height: 100dvh;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: max(20px, calc(env(safe-area-inset-top, 0px) + 12px)) 20px
+    max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  box-sizing: border-box;
+}
+
+#overlay.profile-panel .modal-close {
+  position: fixed;
+  top: max(12px, calc(env(safe-area-inset-top, 0px) + 12px));
+  right: max(12px, calc(env(safe-area-inset-right, 0px) + 12px));
+}
+
+#overlay.profile-panel .profile-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 56px 12px 0;
+  border-bottom: 1px solid var(--ln);
+}
+
+#overlay.profile-panel .profile-portrait {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #f8efd9;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#overlay.profile-panel .profile-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.45);
+}
+
+.profile-title h2 {
+  margin: 0 0 4px !important;
+}
+
+.profile-level-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.profile-tier,
+.profile-note {
+  margin: 3px 0 0 !important;
+  color: var(--mut);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+#overlay.profile-panel .profile-help-toggle {
+  aspect-ratio: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0 !important;
+  border: 1px solid rgba(0, 0, 0, 0.2) !important;
+  border-radius: 50% !important;
+  font-size: 13px;
+  outline: none;
+}
+
+#overlay.profile-panel .profile-help-toggle:focus-visible {
+  outline: 2px solid rgba(75, 157, 114, 0.75);
+  outline-offset: 2px;
+}
+
+#overlay.profile-panel .profile-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  padding-top: 20px;
+}
+
+#overlay.profile-panel .profile-section {
+  min-width: 0;
+  padding: 14px 12px;
+  border: 1px solid var(--ln);
+  border-radius: 16px;
+  background: #fffaf0;
+}
+
+#overlay.profile-panel .profile-section h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+#overlay.profile-panel .profile-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+#overlay.profile-panel .profile-pick {
+  display: flex;
+  width: 100%;
+  height: 132px;
+  min-height: 132px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 4px !important;
+  border: 1px solid var(--ln) !important;
+  border-radius: 14px !important;
+  background: #fffdf6 !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+#overlay.profile-panel .profile-pick.is-selected {
+  border: 2px solid #4b9d72 !important;
+  background: #edf7e9 !important;
+}
+
+#overlay.profile-panel .profile-pick-label {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--mut);
+  text-align: center;
+  white-space: normal;
+}
+
+#overlay.profile-panel .profile-pick-image {
+  display: block;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+#overlay.profile-panel .profile-pick-slot {
+  display: flex;
+  flex: 0 0 84px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 84px;
+}
+
+#overlay.profile-panel .profile-pick-slot-character {
+  display: flex;
+  flex: 0 0 80px;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+}
+
+#overlay.profile-panel .profile-pick-character .profile-pick-image {
+  width: 72px !important;
+  height: 72px !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain;
+  transform: scale(1.55);
+}
+
+#overlay.profile-panel .profile-pick-coin .profile-pick-image {
+  display: block;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+#overlay.profile-panel .profile-pick-coupon .profile-pick-image {
+  display: block;
+  flex: 0 1 auto;
+  max-width: 76%;
+  max-height: 58px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+#overlay.profile-panel .profile-rules-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 22, 18, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+#overlay.profile-panel .profile-rules-overlay[hidden] {
+  display: none !important;
+}
+
+#overlay.profile-panel .profile-rules {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  margin: 0;
+  padding: 22px 20px;
+  border: 1px solid var(--ln);
+  border-radius: 18px;
+  background: #f5f2e8;
+  box-shadow: 0 16px 48px #14141433;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+#overlay.profile-panel .profile-rules h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+#overlay.profile-panel .profile-rules p {
+  margin: 5px 0 !important;
+}
+
+#overlay.profile-panel .profile-rules-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+@media (max-width: 700px) {
+  #overlay.profile-panel .profile-content {
+    gap: 12px;
+  }
+
+  #overlay.profile-panel .profile-section {
+    padding: 12px;
+  }
+}
+
+/* --- 3. 顶部 Tickets 通知气泡 --- */
+#gameUI .ticket-chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.ticket-notice {
+  position: absolute;
+  z-index: 12;
+  top: calc(100% + 6px);
+  left: 50%;
+  padding: 5px 9px;
+  border: 1px solid #141414;
+  border-radius: 999px;
+  background: #f0bf42;
+  color: #141414;
+  font-size: 11px;
+  font-weight: 900;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 0 rgba(20, 20, 20, 0.18);
+  white-space: nowrap;
+}
+
+.ticket-notice[hidden] {
+  display: none !important;
+}
+
+.ticket-added {
+  animation: ticketAdded 0.45s ease 2;
+}
+
+@keyframes ticketAdded {
+  50% {
+    transform: translateY(-4px) scale(1.06);
+  }
+}
+
+/* --- 4. 全屏 My Tickets 背包页面 --- */
+#overlay.tickets-panel {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+  background: #f5f2e8;
+  backdrop-filter: none;
+}
+
+#overlay.tickets-panel > .dialog {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  min-height: 100dvh;
+  overflow: hidden;
+  padding: max(20px, calc(env(safe-area-inset-top, 0px) + 12px))
+    max(20px, calc(env(safe-area-inset-right, 0px) + 12px))
+    max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px))
+    max(20px, calc(env(safe-area-inset-left, 0px) + 12px));
+  border: 0;
+  border-radius: 0;
+  background: #efe7d2;
+  box-shadow: none;
+  text-align: left;
+}
+
+#overlay.tickets-panel > .dialog::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  background: url("../assets/09_bg/bg-onbording-vertical.svg") center / cover no-repeat;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+#overlay.tickets-panel > .dialog > .modal-close {
+  position: fixed;
+  z-index: 2;
+  top: max(12px, calc(env(safe-area-inset-top, 0px) + 12px));
+  right: max(12px, calc(env(safe-area-inset-right, 0px) + 12px));
+}
+
+#overlay.tickets-panel .modal-close:focus-visible,
+.ticket-detail-layer .modal-close:focus-visible {
+  outline: none;
+}
+
+#overlay.ticket-detail-open > .dialog > .modal-close {
+  display: none;
+}
+
+.tickets-wallet {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.tickets-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 48px 16px 0;
+  background: transparent;
+}
+
+.tickets-header h2 {
+  margin: 0;
+}
+
+.ticket-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  align-content: start;
+  flex: 1 1 auto;
+  gap: 16px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 3px 8px 0;
+}
+
+.ticket-entry {
+  appearance: none;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+align-items: center;
+justify-content: flex-start;
+gap: 3px;
+padding: 12px 10px;
+border: 1px solid var(--ln);
+border-radius: 18px;
+background: rgba(255, 252, 245, 0.82);
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+color: var(--fg);
+text-align: center;
+white-space: normal;
+box-shadow: 0 3px 0 rgba(59, 43, 34, 0.08);
+}
+.ticket-entry:hover {
+border-color: #2f9f6c;
+background: rgba(255, 253, 245, 0.92);
+}
+.ticket-entry-badge {
+position: relative;
+display: inline-flex;
+flex: 0 0 128px;
+align-items: center;
+justify-content: center;
+width: 140px;
+height: 108px;
+margin-inline: auto;
+}
+.ticket-entry-badge[data-coupon-style="0"] {
+background: url("../assets/02_coupons/svg/ticket_cafe_luna.svg") center / contain no-repeat;
+}
+.ticket-entry-badge[data-coupon-style="1"] {
+background: url("../assets/02_coupons/svg/tag_20_off.svg") center / contain no-repeat;
+}
+.ticket-entry-badge[data-coupon-style="2"] {
+background: url("../assets/02_coupons/svg/sticker_deal.svg") center / contain no-repeat;
+}
+.ticket-entry-art,
+.ticket-entry-discount {
+display: none !important;
+}
+.ticket-entry-real-discount {
+font: 800 15px/1 "Sour Gummy", system-ui, sans-serif;
+color: #2f9f6c;
+margin-top: -2px;
+}
+.ticket-entry-merchant {
+font-size: 16px;
+}
+.ticket-entry-status {
+margin-top: 2px;
+color: var(--mut);
+font-size: 12px;
+font-weight: 400;
+}
+.ticket-empty {
+padding: 18px 10px;
+border-radius: 12px;
+background: #fffaf0;
+color: var(--mut);
+text-align: center;
+}
+/* --- 5. QR Code 核销详情弹窗 --- */
+.ticket-detail-layer {
+position: fixed;
+z-index: 40;
+inset: 0;
+display: grid;
+place-items: center;
+padding: max(20px, calc(env(safe-area-inset-top, 0px) + 12px))
+max(20px, calc(env(safe-area-inset-right, 0px) + 12px))
+max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px))
+max(20px, calc(env(safe-area-inset-left, 0px) + 12px));
+background: rgba(20, 22, 18, 0.55);
+backdrop-filter: blur(4px);
+}
+.ticket-detail-view {
+position: relative;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 14px;
+width: min(440px, 100%);
+max-height: calc(100dvh - 32px);
+overflow: auto;
+padding: 20px;
+border: 1px solid var(--ln);
+border-radius: 18px;
+background: #fffaf0;
+text-align: center;
+}
+.ticket-detail-topbar {
+display: flex;
+flex: 0 0 auto;
+justify-content: flex-end;
+width: 100%;
+margin-bottom: -8px;
+}
+.ticket-detail-topbar .modal-close {
+position: static;
+z-index: 10;
+display: inline-flex;
+flex: 0 0 32px;
+align-items: center;
+justify-content: center;
+width: 32px;
+height: 32px;
+min-width: 32px;
+min-height: 32px;
+padding: 0;
+border: none;
+border-radius: 50%;
+outline: none;
+background: rgba(0, 0, 0, 0.08);
+color: #1c2118;
+font-size: 18px;
+cursor: pointer;
+}
+.ticket-detail-content {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 14px;
+width: 100%;
+text-align: center;
+}
+.ticket-detail-view h2 {
+margin: 0;
+color: #1c2118;
+font-family: "Sour Gummy", sans-serif;
+}
+.ticket-detail-offer {
+max-width: 34ch;
+color: var(--mut);
+text-align: center;
+}
+.ticket-qr {
+width: min(72vw, 240px);
+height: min(72vw, 240px);
+aspect-ratio: 1;
+padding: 12px;
+border-radius: 12px;
+background: #fff;
+}
+.ticket-qr svg {
+display: block;
+width: 100%;
+height: 100%;
+}
+.ticket-redemption-code {
+margin: 4px 0 0;
+color: #1c2118;
+font: 800 18px/1.2 ui-monospace, monospace;
+letter-spacing: 0.06em;
+}
+.ticket-detail-expiry {
+color: var(--mut);
+text-align: center;
+}
+.ticket-detail-actions {
+display: flex;
+flex: 0 0 auto;
+flex-direction: row;
+gap: 10px;
+width: 100%;
+}
+.ticket-detail-actions > button {
+flex: 1;
+height: 44px;
+min-height: 44px;
+padding: 0 8px;
+border-radius: 12px;
+font: 700 14px/1 "Sour Gummy", system-ui, sans-serif;
+white-space: nowrap;
+}
+.ticket-save-button {
+border: 1px solid rgba(28, 33, 24, 0.2);
+background: #e9e1cb;
+color: #1c2118;
+}
+.ticket-save-button:hover {
+background: #e1d8c0;
+}
+.ticket-save-button:disabled {
+opacity: 0.65;
+cursor: wait;
+}
+.ticket-wallet-button {
+border: 1px solid #111;
+background: #141414;
+color: #fff;
+}
+.ticket-wallet-button:hover {
+background: #2b2b2b;
+}
+/* --- 6. 统一所有游戏通知/结算画面（FAIL / SUCCESS / Game Over / Pause） --- */
+#overlay.end-panel,
+#overlay.card-panel {
+background: rgba(18, 22, 18, 0.65) !important;
+backdrop-filter: blur(6px) !important;
+-webkit-backdrop-filter: blur(6px) !important;
+}
+#overlay.end-panel .dialog,
+#overlay.card-panel .dialog {
+width: min(560px, calc(100vw - 32px)) !important;
+max-height: none !important;
+overflow: visible !important;
+padding: 0 !important;
+border: 0 !important;
+border-radius: 0 !important;
+background: transparent !important;
+box-shadow: none !important;
+color: #fff !important;
+}
+#overlay.end-panel .modal-close,
+#overlay.card-panel .modal-close {
+display: none !important;
+}
+#overlay.end-panel h2,
+#overlay.card-panel h2 {
+margin: 0 0 8px !important;
+color: #fff !important;
+font: 800 clamp(38px, 8vw, 60px)/1 "Sour Gummy", system-ui, sans-serif !important;
+}
+#overlay.end-panel p,
+#overlay.card-panel p,
+#overlay.end-panel .end-subtitle {
+margin: 4px 0 !important;
+color: rgba(255, 255, 255, 0.85) !important;
+font-size: clamp(15px, 3.2vw, 19px) !important;
+    letter-spacing: 6%;
+}
+#overlay.end-panel .actions,
+#overlay.card-panel .actions {
+display: flex !important;
+flex-direction: row !important;
+justify-content: center !important;
+gap: 12px !important;
+    margin-top: 2rem !important;
+}
+#overlay.end-panel .actions button,
+#overlay.card-panel .actions button {
+min-width: 140px !important;
+    max-width: 357px !important;
+height: 46px !important;
+padding: 0 22px !important;
+border-radius: 999px !important;
+font: 700 16px/1 "Sour Gummy", system-ui, sans-serif !important;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+#overlay.end-panel .actions .primary,
+#overlay.card-panel .actions .primary {
+border: 0 !important;
+background: #2f9f6c !important;
+color: #fff !important;
+    letter-spacing: 6%;
+}
+#overlay.end-panel .actions button:not(.primary),
+#overlay.card-panel .actions button:not(.primary) {
+border: 0 !important;
+background: rgba(245, 242, 232, 0.94) !important;
+color: #1c2118 !important;
+}
+/* --- 7. 过场提示与飞行动画 --- */
+.challenge-result {
+width: 100%;
+}
+.challenge-transition {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+padding: 10px 16px;
+border-radius: 999px;
+background: rgba(245, 242, 232, 0.94);
+color: #3b2b22;
+font: 600 14px/1.2 "Sour Gummy", system-ui, sans-serif;
+text-align: center;
+}
+.challenge-transition strong {
+font-size: 18px;
+font-weight: 900;
+}
+#overlay.transition-panel {
+padding: 0;
+background: transparent;
+backdrop-filter: none;
+pointer-events: none;
+}
+#overlay.transition-panel .dialog {
+width: auto;
+max-width: calc(100vw - 32px);
+max-height: none;
+overflow: visible;
+padding: 0;
+border: 0;
+border-radius: 999px;
+background: transparent;
+box-shadow: none;
+}
+.reward-discount {
+font-size: 22px;
+}
+.ticket-toast {
+position: fixed;
+z-index: 1200;
+top: max(12px, env(safe-area-inset-top));
+left: 50%;
+max-width: min(92vw, 560px);
+padding: 10px 16px;
+border: 1px solid rgba(59, 43, 34, 0.22);
+border-radius: 999px;
+background: rgba(245, 242, 232, 0.96);
+color: #3b2b22;
+box-shadow: 0 4px 16px rgba(40, 30, 20, 0.16);
+font: 700 14px/1.2 "Sour Gummy", system-ui, sans-serif;
+text-align: center;
+transform: translateX(-50%);
+}
+.ticket-toast[hidden] {
+display: none !important;
+}
+.ticket-flight {
+position: fixed;
+z-index: 1300;
+width: 112px;
+height: 72px;
+object-fit: contain;
+pointer-events: none;
+filter: drop-shadow(0 5px 8px rgba(40, 30, 20, 0.22));
+}
+@keyframes heroBob {
+0%, 100% { transform: scale(1.45) translateY(0); }
+50% { transform: scale(1.48) translateY(-7px); }
+}
+section#welcome.welcome #characterTrack .is-center .character-art {
+animation: heroBob 1.3s ease-in-out infinite !important;
+}
+

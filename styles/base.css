@@ -1,0 +1,668 @@
+/* ==========================================================================
+   DEAL HUNTER — Base Stylesheet (Clean CSS Grid & Zero !important)
+   ========================================================================== */
+
+:root {
+  --bg: #efe7d2;
+  --card: #efe6cf;
+  --fg: #141414;
+  --mut: #6d6657;
+  --ln: #d9cfb4;
+  --mint: #76d9a0;
+  --gold: #f6c744;
+  --sky: #a8d8e8;
+  --lilac: #cdbcf0;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--bg);
+  overscroll-behavior: none;
+  color: var(--fg);
+  font: 15px/1.5 Inter, system-ui, Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+  color: var(--fg);
+  cursor: pointer;
+  background: var(--card);
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  padding: 9px 13px;
+  font-weight: 700;
+}
+
+button:hover {
+  background: #fffaf0;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  min-height: 100dvh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.game-ui[hidden],
+.prompt[hidden],
+.choose-avatar[hidden],
+.howto,
+.directory,
+.small {
+  display: none;
+}
+
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 32px;
+  padding: 0 7px;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 700 14px/1 system-ui;
+  border: 1px solid var(--ln);
+}
+
+.touch-hint {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #2f9f6c;
+}
+
+/* ==========================================================================
+   1. 游戏主界面：CSS Grid 1x1 层叠架构
+   ========================================================================== */
+.game-ui {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: transparent;
+}
+
+.stage,
+.top,
+.prompt,
+.controls {
+  grid-area: 1 / 1;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+#world {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: 0;
+  background: transparent;
+}
+
+/* ==========================================================================
+   2. 顶部 Header（标准左右两组 Flexbox，100% 匹配真实 DOM ID）
+   ========================================================================== */
+.top {
+  position: relative;
+  z-index: 8;
+  align-self: start;
+  justify-self: stretch;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.top .stats {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+}
+
+.top .hud-status,
+.top .hud-actions {
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.top .hud-status {
+  gap: clamp(5px, 1.6vw, 14px);
+  min-width: 0;
+}
+
+.top .hud-actions {
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+
+.top .score-chip,
+.top #fullscreenBtn,
+.top .coin-chip > span:not(#coins),
+.top .ticket-chip > span:not(#tickets):not(.ticket-notice),
+.top #pauseBtn span,
+.top #musicBtn span {
+  display: none;
+}
+
+.top .avatar-hud,
+.top .chip,
+.top .lives {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #1c2118;
+  font: 700 clamp(14px, 3.8vw, 17px)/1 "Sour Gummy", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.top .score-chip {
+  display: none !important;
+}
+
+/* 1. 头像与等级：加 flex-shrink: 0 锁死宽度，Lv 2 绝不会再压到票券 */
+.top .avatar-hud {
+  display: inline-flex;
+  align-items: center;
+  gap: 0px;
+  flex-shrink: 0;
+  width: auto;
+  overflow: visible;
+}
+
+.top .avatar-hud img {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.top .avatar-hud img[hidden] {
+  display: none;
+}
+
+.top .avatar-level {
+  position: static;
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1c2118;
+  font: inherit;
+  white-space: nowrap;
+}
+
+/* 2 & 3. 票券与金币 Canvas 图标：保持 1:1 正方形画布比例（30×30px 与 26×26px），绝不被压成细竖线 */
+.top .chip {
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.top .ticket-chip {
+  position: relative;
+}
+
+.top .ticket-chip .hud-icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.top .coin-chip .hud-icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.top .lives {
+  gap: 0px;
+}
+
+.top .life-icon {
+  width: 20px;
+  height: 20px;
+  fill: #e04844;
+  stroke: none;
+  flex-shrink: 0;
+}
+
+.top .life-icon.is-lost {
+  fill: none;
+  stroke: #4a453b;
+  stroke-width: 1.6;
+  opacity: 0.7;
+}
+
+.top #pauseBtn,
+.top #musicBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  flex: 0 0 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(246, 238, 217, 0.92);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  font-size: 0;
+  color: #1c2118;
+}
+
+.top #pauseBtn svg,
+.top #musicBtn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   3. 通用弹窗基础样式
+   ========================================================================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop {
+  background: rgba(20, 22, 18, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.overlay.open {
+  display: flex;
+}
+
+.dialog {
+  position: relative;
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  padding: clamp(20px, 4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.dialog h2 {
+  margin: 0 0 8px;
+  font-family: "Sour Gummy", sans-serif;
+  font-size: 22px;
+}
+
+.dialog p {
+  margin: 7px 0;
+}
+
+.muted {
+  color: var(--mut);
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.dialog .primary {
+  background: var(--mint);
+  border-color: #2f9f6c;
+}
+
+.modal-close,
+.profile-rules-close,
+#challengeHud button#challengeBack {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  outline: none;
+}
+
+.modal-close {
+  position: absolute;
+  z-index: 10;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+}
+
+.modal-close svg,
+#challengeBack svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.da-ticket-canvas {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  max-height: 32dvh;
+  object-fit: contain;
+  margin: 4px auto;
+}
+p.end-stats {
+    display: flex;
+    justify-content: space-between;
+}
+/* ==========================================================================
+   4. 切咖啡豆挑战场景（Grid 层叠画布与透明 HUD）
+   ========================================================================== */
+#overlay.game-panel {
+  padding: 0;
+}
+
+#overlay.game-panel .dialog {
+  width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+
+#overlay.game-panel .dialog > * {
+  max-width: none;
+}
+
+#challengeScene {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  isolation: isolate;
+}
+
+.gamecanvas {
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  background: var(--bg);
+}
+
+.dialog .gamecanvas {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+}
+
+#challengeHud {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 10;
+  align-self: start;
+  justify-self: stretch;
+  padding: max(6px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: transparent;
+  color: var(--fg);
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.challengeHud-row {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: clamp(4px, 1vw, 12px);
+  width: 100%;
+  min-height: 30px;
+}
+
+.challenge-score {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: clamp(12px, 1.5vw, 17px);
+}
+
+.challenge-score b { font-size: 1.12em; }
+.challenge-score span { font-size: 0.82em; opacity: 0.76; }
+
+.challenge-title {
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+  font: 800 clamp(12px, 1.5vw, 18px)/1 "Sour Gummy", system-ui, sans-serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.challenge-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: clamp(13px, 1.6vw, 18px);
+}
+
+.challenge-end span { min-width: 3ch; text-align: right; }
+
+#challengeHud button#challengeBack {
+  border: 1.5px solid #3b2b22;
+  background: rgba(245, 242, 232, 0.88);
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.challengeMeters {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+}
+
+#challengeHud .challengeMeter {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(59, 43, 34, 0.75);
+  border-radius: 999px;
+  background: #fffdf6;
+}
+
+.challengeMeter > div { width: 100%; height: 100%; transition: width 80ms linear; }
+.scoreMeter > div { background: #4ab77d; }
+#challengeHud .timeMeter { height: 4px; }
+.timeMeter > div { background: #f0bf42; }
+
+/* ==========================================================================
+   5. 街道提示与底部触屏控制栏（Grid 底部对齐）
+   ========================================================================== */
+.prompt {
+  position: relative;
+  z-index: 7;
+  align-self: end;
+  justify-self: center;
+  margin-bottom: calc(100px + env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: min(70vw, 760px);
+  padding: 9px 14px;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--fg);
+  justify-content: center;
+  text-align: center;
+}
+
+.prompt span + span {
+  display: none;
+}
+
+.controls {
+  position: relative;
+  z-index: 9;
+  align-self: end;
+  justify-self: stretch;
+  padding: 0 max(20px, env(safe-area-inset-right)) max(15px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.move-cluster {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  pointer-events: auto;
+}
+
+.controls .move-cluster {
+  justify-content: flex-start;
+}
+
+.controls button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 74px;
+  min-height: 66px;
+  padding: 7px 10px;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--fg);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.controls button kbd {
+  background: transparent;
+  border: 0;
+}
+
+.controls button small {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.controls .primary {
+  min-width: 171px;
+  min-height: 66px;
+  background: var(--mint);
+  border-color: #2f9f6c;
+}
+
+.controls .primary kbd {
+  font-size: 13px;
+  min-width: 0;
+}
+
+.game-ui.paused::after {
+  grid-area: 1 / 1;
+  content: "";
+  position: relative;
+  z-index: 6;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.2);
+  pointer-events: none;
+}
+
+.coupon {
+  background: var(--card);
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .controls { display: none; }
+}
+
+@media (pointer: coarse) {
+  .controls { display: flex; }
+}

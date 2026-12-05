@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#efe7d2">
+  <link rel="apple-touch-icon" href="./assets/03_characters/png/character_bag.png">
+  <link rel="manifest" href="manifest.json">
+  <title>DEAL HUNTER — Little Deal Street</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sarpanch:wght@400;500;600;700;800;900&amp;family=Sour+Gummy:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/onboarding.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="welcome" id="welcome">
+      <header class="onboarding-header">
+        <div class="onboarding-brand"><img id="onboardingMascot" src="./assets/07_game_elements/svg/monster_idle.svg"
+            alt="" aria-hidden="true"><b>Deal Hunter</b></div>
+        <h1 class="welcome-lead lead-landscape">Explore the street · slice to win · save your deals</h1>
+      </header>
+      <div class="onboarding-main">
+        <h1 class="welcome-lead lead-portrait">Explore the street<br>slice to win<br>save your deals</h1>
+        <section class="onboarding-characters" aria-label="Choose a character">
+          <div class="onboarding-headings">
+            <h2 id="characterTitle">Choose Your Character</h2>
+          </div>
+        </section>
+        <div class="onboarding-actions">
+          <button class="primary" id="startGame">Start playing</button>
+          <div class="welcome-controls" id="swipeHint" role="group"
+            aria-label="Choose a character with swipe or keyboard">
+            <span class="gesture-pill touch-swipe"><kbd>←</kbd><kbd>→</kbd><span>Swipe</span></span>
+            <span class="gesture-pill touch-tap"><kbd>Tap</kbd><span>Select</span></span>
+            <span class="gesture-pill keyboard-choose"><kbd>←</kbd><kbd>→</kbd><span>Choose</span></span>
+            <span class="gesture-pill keyboard-start"><kbd>Enter</kbd><span>Start</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="game-ui" id="gameUI" hidden>
+      <header class="top">
+      <div class="stats">
+  <!-- 左组：头像Lv -> 票券 -> 金币 -> 爱心（隐藏 score-chip 但保留 DOM 防报错） -->
+  <div class="hud-status">
+    <button class="avatar-hud" id="avatarBtn" type="button" aria-label="Open profile" title="Open profile">
+      <img id="avatarPortrait" alt="" aria-hidden="true">
+      <span class="avatar-level" id="avatarLevel">Lv 1</span>
+    </button>
+    <button class="chip ticket-chip" id="ticketsBtn" type="button" aria-label="Open My Tickets">
+      <canvas class="hud-icon clay-ticket-icon" width="84" height="84" aria-hidden="true"></canvas>
+      <span>Tickets</span>
+      <b id="tickets">0</b>
+      <span id="ticketNotice" class="ticket-notice" aria-live="polite" hidden>+1 Ticket</span>
+    </button>
+    <span class="chip coin-chip">
+      <canvas class="hud-icon clay-coin-icon" width="84" height="84" aria-hidden="true"></canvas>
+      <span>Coins</span>
+      <b id="coins">0</b>
+    </span>
+    <span class="chip lives" aria-label="3 lives">
+      <svg class="life-icon" viewBox="0 0 24 24"><path d="M12 21S3 15 3 9c0-5 6-7 9-2 3-5 9-3 9 2 0 6-9 12-9 12Z" /></svg>
+      <svg class="life-icon" viewBox="0 0 24 24"><path d="M12 21S3 15 3 9c0-5 6-7 9-2 3-5 9-3 9 2 0 6-9 12-9 12Z" /></svg>
+      <svg class="life-icon" viewBox="0 0 24 24"><path d="M12 21S3 15 3 9c0-5 6-7 9-2 3-5 9-3 9 2 0 6-9 12-9 12Z" /></svg>
+    </span>
+    <span class="chip score-chip"><span></span><b id="routeScore"></b></span>
+  </div>
+
+  <!-- 右组：暂停、声音（注意真实 ID 是 musicBtn） -->
+  <div class="hud-actions">
+    <button id="pauseBtn" aria-label="Pause game">
+      <svg class="hud-icon" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM15 5h4v14h-4z" /></svg>
+      <span>Pause</span>
+    </button>
+    <button id="musicBtn" class="sound-toggle" aria-pressed="false" aria-label="Turn sound on" title="Turn sound on">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor" />
+        <path id="soundWaves" d="M15 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" />
+        <path id="soundSlash" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" style="display:none" />
+      </svg>
+      <span id="soundLabel">Sound off</span>
+    </button>
+  </div>
+</div>
+
+      </header>
+      <section class="stage"><canvas id="world" width="960" height="470"
+          aria-label="Auto-running side-scrolling shopping street. Tap a shop offer to interact; jump with the on-screen button."
+          role="img" tabindex="0"></canvas>
+        <div class="overlay modal-backdrop" id="overlay" role="dialog" aria-modal="true" aria-label="Game menu"></div>
+        <div class="prompt" hidden><span id="status" role="status" aria-live="polite"></span></div>
+      </section>
+      <nav class="controls" aria-label="Game controls">
+        <div class="move-cluster"><button id="jumpBtn" aria-label="Jump"><kbd>↑</kbd><small>JUMP</small></button></div>
+      </nav>
+    </div>
+  </main>
+  <script defer src="scripts/assets.js"></script>
+  <script defer src="scripts/artwork.js"></script>
+  <script defer src="scripts/qr-code.js"></script>
+  <script defer src="scripts/game.js"></script>
+</body>
+
+</html>
