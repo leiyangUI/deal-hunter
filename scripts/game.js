@@ -1377,7 +1377,7 @@ return Math.round(screenW * 0.5);
         TARGET +
         " <br> " +
         percent +
-        '% complete</p><div class="actions"><button class="primary" id="retry">Replay</button><button id="backToStreet">Back to street</button></div></div>',
+        '% complete</p><div class="actions"><button class="primary" id="retry">Try again</button><button class="primary2" id="backToStreet">Back to street</button></div></div>',
       );
       $("retry").onclick = startChallenge;
       $("backToStreet").onclick = close;

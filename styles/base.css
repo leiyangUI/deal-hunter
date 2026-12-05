@@ -165,12 +165,12 @@ kbd {
 }
 
 .top .hud-status {
-  gap: clamp(5px, 1.6vw, 14px);
+  gap: clamp(12px, 1.6vw, 14px);
   min-width: 0;
 }
 
 .top .hud-actions {
-  gap: 6px;
+  gap: 16px;
   flex-shrink: 0;
 }
 
@@ -196,7 +196,6 @@ kbd {
   background: transparent;
   box-shadow: none;
   color: #1c2118;
-  font: 700 clamp(14px, 3.8vw, 17px)/1 "Sour Gummy", system-ui, sans-serif;
   white-space: nowrap;
 }
 
@@ -239,7 +238,7 @@ kbd {
 
 /* 2 & 3. 票券与金币 Canvas 图标：保持 1:1 正方形画布比例（30×30px 与 26×26px），绝不被压成细竖线 */
 .top .chip {
-  gap: 3px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
@@ -249,8 +248,8 @@ kbd {
 
 .top .ticket-chip .hud-icon {
   display: block;
-  width: 26px;
-  height: 26px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
 }
 
@@ -285,15 +284,15 @@ kbd {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  min-height: 32px;
-  flex: 0 0 32px;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  flex: 0 0 42px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(246, 238, 217, 0.92);
+  background: rgba(246, 238, 217, 0.32);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   font-size: 0;
   color: #1c2118;
@@ -301,8 +300,8 @@ kbd {
 
 .top #pauseBtn svg,
 .top #musicBtn svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
 }
 

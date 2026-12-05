@@ -78,6 +78,7 @@
   align-items: center;
   gap: clamp(24px, 5vw, 64px);
   width: 100%;
+  height: 100%;
   max-width: 1120px;
   margin: auto;
 }
@@ -103,7 +104,7 @@
   margin: 0;
   color: #f4f7ec;
   font-family: "Sour Gummy", sans-serif;
-  font-size: clamp(.95rem, 1.8vw, 1.2rem);
+  font-size: clamp(1.15rem, 1.8vw, 1.2rem);
   font-weight: 700;
   line-height: 1.15;
   -webkit-text-stroke: 2px #424d38;
@@ -229,6 +230,7 @@
   background: rgba(255, 255, 255, .1);
   color: inherit;
   font: inherit;
+  font-weight: 300;
   white-space: nowrap;
 }
 
@@ -259,14 +261,14 @@
   color: #dfe6d1 !important;
   -webkit-text-stroke: 1.5px #4e5943 !important;
   paint-order: stroke fill !important;
-  letter-spacing: 0.05em !important;
+  letter-spacing: 0.1em !important;
   line-height: 1.2 !important;
 }
 
 /* 2. 副标题 Choose Your Character 恢复干净简洁的实心深灰色字体（去掉空心描边） */
 #welcome #characterTitle {
   font-family: 'Sour Gummy', sans-serif !important;
-  color: #5c6356 !important;
+   color: rgba(115, 125, 133, 0.42);
   -webkit-text-stroke: 0 !important;
   text-shadow: none !important;
   font-weight: 500 !important;

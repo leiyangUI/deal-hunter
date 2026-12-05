@@ -10,10 +10,9 @@
 
   #welcome .onboarding-header {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
   }
 
   #welcome .onboarding-header .onboarding-brand {
@@ -24,13 +23,18 @@
   #welcome .welcome-lead.lead-landscape {
     display: block;
     flex: 0 1 auto;
-    white-space: nowrap;
-    font-size: clamp(1.65rem, 2.2vw, 2.2rem);
+    font-size: clamp(1.65rem, 2.25vw, 2.2rem);
     line-height: 1.1;
-    text-align: right;
   }
 
-  #welcome .welcome-lead.lead-portrait { display: none; }
+  h1 {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  #welcome .welcome-lead.lead-portrait {
+    display: none;
+  }
 
   #welcome .onboarding-main {
     display: grid;
@@ -67,7 +71,9 @@
   }
 
   #welcome .character-card.is-left,
-  #welcome .character-card.is-right { margin: 0 -48px; }
+  #welcome .character-card.is-right {
+    margin: 0 -48px;
+  }
 
   #welcome .character-card.is-center .character-art {
     width: clamp(340px, 68vh, 480px) !important;
@@ -91,6 +97,7 @@
     min-width: 0;
     width: 100%;
     max-width: 440px;
+    border-radius: 999px;
   }
 
   #welcome #startGame {
@@ -141,7 +148,9 @@
     line-height: 1;
   }
 
-  #welcome .welcome-lead.lead-landscape { display: none; }
+  #welcome .welcome-lead.lead-landscape {
+    display: none;
+  }
 
   #welcome .onboarding-main {
     flex: 1;
@@ -168,7 +177,7 @@
 
   #welcome .welcome-lead.lead-portrait {
     display: block;
-    font-size: 2.15rem;
+    font-size: 3rem;
     line-height: 1.2;
     margin: 0;
   }
@@ -233,7 +242,7 @@
   #welcome #startGame {
     width: 100%;
     height: 54px;
-    border-radius: 14px;
+    border-radius: 999px;
     font-size: 1.15rem;
   }
 
@@ -254,92 +263,330 @@
 }
 
 @media (pointer: coarse) {
+
   #welcome .gesture-pill.touch-swipe,
-  #welcome .gesture-pill.touch-tap { display: inline-flex; }
+  #welcome .gesture-pill.touch-tap {
+    display: inline-flex;
+  }
+
   #welcome .gesture-pill.keyboard-choose,
-  #welcome .gesture-pill.keyboard-start { display: none; }
+  #welcome .gesture-pill.keyboard-start {
+    display: none;
+  }
 }
 
 @media (pointer: fine) {
+
   #welcome .gesture-pill.touch-swipe,
-  #welcome .gesture-pill.touch-tap { display: none; }
+  #welcome .gesture-pill.touch-tap {
+    display: none;
+  }
+
   #welcome .gesture-pill.keyboard-choose,
-  #welcome .gesture-pill.keyboard-start { display: inline-flex; }
+  #welcome .gesture-pill.keyboard-start {
+    display: inline-flex;
+  }
 }
 
 /* In-game HUD and overlays adapt to available space, rather than device names. */
-.game-ui, .stage, #world { height: 100vh; height: 100dvh; }
-.top { top: 0; left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); padding-top: max(20px, calc(env(safe-area-inset-top, 0px) + 12px)); padding-bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px)); }
-.top .stats { min-width: 0; gap: clamp(3px, .6vw, 8px); flex-wrap: nowrap; }
-.hud-status { min-width: 0; flex-wrap: nowrap; }
-.overlay { padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
-.dialog { max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); overscroll-behavior: contain; }
-.controls { bottom: max(10px, env(safe-area-inset-bottom)); }
+.game-ui,
+.stage,
+#world {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.top {
+  top: 0;
+  right: max(8px, env(safe-area-inset-right));
+  padding-top: max(20px, calc(env(safe-area-inset-top, 0px) + 12px));
+  padding-bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+}
+
+.top .stats {
+  min-width: 0;
+  gap: clamp(3px, .6vw, 8px);
+  flex-wrap: nowrap;
+}
+
+.hud-status {
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.overlay {
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+}
+
+.dialog {
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overscroll-behavior: contain;
+}
+
+.controls {
+  bottom: max(10px, env(safe-area-inset-bottom));
+}
 
 @media (max-width: 700px) {
-  .top .stats { gap: 4px; }
-  .hud-status { flex: 1 1 auto; max-width: calc(100% - 78px); gap: 3px; }
-  .avatar-hud { flex-basis: 38px; width: 38px; height: 38px; min-width: 38px; min-height: 38px; }
-  .hud-status .coin-chip > span, .hud-status .ticket-chip > span, .hud-status .score-chip > span { display: none; }
-  .hud-status .ticket-chip > .ticket-notice { display: block!important; }
-  .hud-status .chip { min-height: 32px; padding: 4px 6px; font-size: 10px; }
-  .hud-status .hud-icon, .hud-status .life-icon { width: 15px; height: 15px; }
-  .hud-actions { flex: 0 0 auto; gap: 4px; }
-  .hud-actions button { width: 34px; min-width: 34px; height: 32px; min-height: 32px; padding: 5px; }
-  .hud-actions button span { display: none; }
-  .profile-dialog { width: 100% !important; max-width: 100% !important; max-height: calc(100dvh - 16px) !important; padding: 13px !important; }
-  .profile-portrait { flex-basis: 74px; width: 74px; height: 80px; }
-  .profile-head { gap: 10px; padding-bottom: 8px; }
-  .profile-content { gap: 5px; padding-top: 5px; }
-  .profile-section { padding: 5px 0; }
-  .profile-pick { padding: 2px !important; }
-  .dialog:not(.game-panel) { width: 100%; max-width: 100%; padding: 16px 14px; }
+  .top .stats {
+    gap: 4px;
+  }
+
+  .hud-status {
+    flex: 1 1 auto;
+    max-width: calc(100% - 78px);
+    gap: 3px;
+  }
+
+  .avatar-hud {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+  }
+
+  .hud-status .coin-chip>span,
+  .hud-status .ticket-chip>span,
+  .hud-status .score-chip>span {
+    display: none;
+  }
+
+  .hud-status .ticket-chip>.ticket-notice {
+    display: block !important;
+  }
+
+  .hud-status .chip {
+    min-height: 36px;
+    font-size: 13px;
+  }
+
+  .hud-status .hud-icon,
+  .hud-status .life-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hud-actions {
+    flex: 0 0 auto;
+    gap: 4px;
+  }
+
+  .hud-actions button {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 5px;
+  }
+
+  .hud-actions button span {
+    display: none;
+  }
+
+  .profile-dialog {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - 16px) !important;
+    padding: 13px !important;
+  }
+
+  .profile-portrait {
+    flex-basis: 74px;
+    width: 74px;
+    height: 80px;
+  }
+
+  .profile-head {
+    gap: 10px;
+    padding-bottom: 8px;
+  }
+
+  .profile-content {
+    gap: 5px;
+    padding-top: 5px;
+  }
+
+  .profile-section {
+    padding: 5px 0;
+  }
+
+  .profile-pick {
+    padding: 2px !important;
+  }
+
+  .dialog:not(.game-panel) {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px 14px;
+  }
 }
 
 @media (max-width: 380px) {
-  .top { left: max(6px, env(safe-area-inset-left)); right: max(6px, env(safe-area-inset-right)); }
-  .top .stats, .hud-status { gap: 2px; }
-  .avatar-hud { flex-basis: 34px; width: 34px; height: 34px; min-width: 34px; min-height: 34px; }
-  .hud-status .lives { gap: 1px; padding: 3px !important; }
-  .hud-status .life-icon { width: 12px; height: 12px; }
-  .hud-status .chip { padding: 3px 4px; font-size: 9px; }
-  .hud-status .hud-icon { width: 13px; height: 13px; }
-  .hud-actions { gap: 3px; }
-  .hud-actions button { width: 30px; min-width: 30px; height: 29px; min-height: 29px; padding: 3px; }
-  .profile-dialog { padding: 10px !important; }
-  .profile-portrait { flex-basis: 62px; width: 62px; height: 68px; }
+  .top {
+    left: max(6px, env(safe-area-inset-left));
+    right: max(6px, env(safe-area-inset-right));
+  }
+
+  .top .stats,
+  .hud-status {
+    gap: 2px;
+  }
+
+  .avatar-hud {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+  }
+
+  .hud-status .lives {
+    gap: 1px;
+    padding: 3px !important;
+  }
+
+  .hud-status .life-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .hud-status .chip {
+    padding: 3px 4px;
+    font-size: 9px;
+  }
+
+  .hud-status .hud-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .hud-actions {
+    gap: 3px;
+  }
+
+  .hud-actions button {
+    width: 30px;
+    min-width: 30px;
+    height: 29px;
+    min-height: 29px;
+    padding: 3px;
+  }
+
+  .profile-dialog {
+    padding: 10px !important;
+  }
+
+  .profile-portrait {
+    flex-basis: 62px;
+    width: 62px;
+    height: 68px;
+  }
 }
 
 @media (orientation: landscape) and (max-height: 520px) {
-  .top { top: 0; }
-  .avatar-hud { flex-basis: 34px; width: 34px; height: 34px; min-width: 34px; min-height: 34px; }
-  .hud-status .chip, .hud-actions button { min-height: 30px; height: 30px; padding: 3px 5px; font-size: 9px; }
-  .hud-status .hud-icon, .hud-status .life-icon, .hud-actions svg { width: 15px; height: 15px; }
-  .controls { bottom: max(4px, env(safe-area-inset-bottom)); }
-  .controls button { min-height: 46px; min-width: 54px; }
-  .prompt { bottom: 62px; }
-  .dialog:not(.profile-dialog) { padding: clamp(12px, 3vh, 22px); }
-  .da-ticket-canvas { max-height: 24dvh; }
+  .top {
+    top: 0;
+  }
+
+  .avatar-hud {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+  }
+
+  .hud-status .chip,
+  .hud-actions button {
+    min-height: 30px;
+    height: 30px;
+    padding: 3px 5px;
+    font-size: 13px;
+  }
+
+  .hud-status .hud-icon,
+  .hud-status .life-icon,
+  .hud-actions svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .controls {
+    bottom: max(4px, env(safe-area-inset-bottom));
+  }
+
+  .controls button {
+    min-height: 46px;
+    min-width: 54px;
+  }
+
+  .prompt {
+    bottom: 62px;
+  }
+
+  .dialog:not(.profile-dialog) {
+    padding: clamp(12px, 3vh, 22px);
+  }
+
+  .da-ticket-canvas {
+    max-height: 24dvh;
+  }
 }
 
 @media (orientation: portrait) and (max-width: 700px) {
-  .controls { bottom: max(10px, env(safe-area-inset-bottom)); }
-  .controls button { min-height: 56px; min-width: 58px; }
-  .prompt { max-width: 88vw; bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .controls {
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .controls button {
+    min-height: 56px;
+    min-width: 58px;
+  }
+
+  .prompt {
+    max-width: 88vw;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
 }
 
 @media (orientation: portrait) {
-  .ticket-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .ticket-entry { padding: 16px 10px; }
+  .ticket-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ticket-entry {
+    padding: 16px 10px;
+  }
 }
 
 @media (orientation: landscape) {
-  .ticket-detail-view { gap: 14px; max-height: calc(100dvh - 16px); padding: 20px 14px; }
-  .ticket-detail-content { gap: 8px; }
-  .ticket-detail-offer { margin: 2px 0; }
-  .ticket-qr { width: 130px; height: 130px; padding: 8px; }
-  .ticket-redemption-code { margin: 1px 0; }
-  .ticket-detail-expiry { margin: 1px 0; }
+  .ticket-detail-view {
+    gap: 14px;
+    max-height: calc(100dvh - 16px);
+    padding: 20px 14px;
+  }
+
+  .ticket-detail-content {
+    gap: 8px;
+  }
+
+  .ticket-detail-offer {
+    margin: 2px 0;
+  }
+
+  .ticket-qr {
+    width: 130px;
+    height: 130px;
+    padding: 8px;
+  }
+
+  .ticket-redemption-code {
+    margin: 1px 0;
+  }
+
+  .ticket-detail-expiry {
+    margin: 1px 0;
+  }
 }
 
 /* ========================================================================== 
@@ -359,6 +606,7 @@ section#welcome.welcome #characterTrack .character-card .character-art {
     left: 50% !important;
     transform: translate(-145%, -50%) !important;
   }
+
   section#welcome.welcome #characterTrack .is-right {
     right: 50% !important;
     transform: translate(145%, -50%) !important;
@@ -370,6 +618,7 @@ section#welcome.welcome #characterTrack .character-card .character-art {
     left: 50% !important;
     transform: translate(-140%, -50%) !important;
   }
+
   section#welcome.welcome #characterTrack .is-right {
     right: 50% !important;
     transform: translate(140%, -50%) !important;
@@ -380,9 +629,11 @@ section#welcome.welcome #characterTrack .character-card .character-art {
 section#welcome.welcome .onboarding-actions #startGame,
 section#welcome.welcome .onboarding-actions #swipeHint {
   width: 100% !important;
-  max-width: 360px !important;
+  max-width: 357px !important;
   margin-left: auto !important;
   margin-right: auto !important;
+  letter-spacing: 6%;
+  border-radius: 999px;
 }
 
 /* ========================================================================== 
@@ -396,20 +647,25 @@ section#welcome.welcome .onboarding-actions #swipeHint {
     width: clamp(28px, 4.5vw, 48px) !important;
     height: clamp(28px, 4.5vw, 48px) !important;
   }
+
   section#welcome.welcome .onboarding-brand b {
     font-size: clamp(17px, 2.6vw, 26px) !important;
   }
+
   section#welcome.welcome .welcome-lead {
-    font-size: clamp(30px, 5.8vw, 56px) !important;
+    font-size: clamp(2.25rem, 7.8vw, 126px) !important;
     -webkit-text-stroke: clamp(1.5px, 0.25vw, 2.2px) #4e5943 !important;
   }
+
   section#welcome.welcome #characterTitle {
     font-size: clamp(16px, 2.4vw, 24px) !important;
   }
+
   section#welcome.welcome .onboarding-actions #startGame,
   section#welcome.welcome .onboarding-actions #swipeHint {
     max-width: clamp(340px, 52vw, 480px) !important;
   }
+
   section#welcome.welcome .onboarding-actions #startGame {
     height: clamp(54px, 6.8vh, 72px) !important;
     font-size: clamp(18px, 2.4vw, 24px) !important;
@@ -422,28 +678,57 @@ section#welcome.welcome .onboarding-actions #swipeHint {
     width: clamp(26px, 3.2vw, 46px) !important;
     height: clamp(26px, 3.2vw, 46px) !important;
   }
+
   section#welcome.welcome .onboarding-brand b {
     font-size: clamp(16px, 1.9vw, 25px) !important;
   }
-  /* 核心：用 2.25vw 保证任何横屏宽度下，单行标题都 100% 完整显示、绝不冲出右侧 */
-  section#welcome.welcome .welcome-lead {
-    font-size: clamp(18px, 2.25vw, 38px) !important;
-    white-space: nowrap !important;
-    -webkit-text-stroke: 1.5px #4e5943 !important;
-  }
+
   section#welcome.welcome #characterTitle {
     font-size: clamp(15px, 1.8vw, 23px) !important;
   }
+
   section#welcome.welcome .onboarding-actions #startGame,
   section#welcome.welcome .onboarding-actions #swipeHint {
     max-width: clamp(320px, 34vw, 460px) !important;
   }
+
   section#welcome.welcome .onboarding-actions #startGame {
     height: clamp(48px, 7vh, 68px) !important;
     font-size: clamp(17px, 1.9vw, 23px) !important;
   }
 }
 
+/* Mobile - iPhone */
+@media (max-height: 500px) and (orientation: landscape) {
+  section#welcome.welcome .welcome-lead {
+    font-size: clamp(3.2vw, 2.25vw, 128px) !important;
+    -webkit-text-stroke: 1.5px #4e5943 !important;
+  }
+}
+
+/* Tablet - iPad */
+@media (orientation: landscape) and (min-height: 501px) and (min-width: 768px) and (max-width: 1023px) {
+  section#welcome.welcome .welcome-lead {
+    font-size: clamp(7.7vw, 2.25vw, 128px) !important;
+    -webkit-text-stroke: 1.5px #4e5943 !important;
+  }
+}
+
+/* Desktop - Web */
+@media (orientation: landscape) and (min-height: 501px) and (min-width: 1024px) {
+  section#welcome.welcome .welcome-lead {
+    font-size: clamp(8vw, 2.25vw, 128px) !important;
+    -webkit-text-stroke: 1.5px #4e5943 !important;
+  }
+}
+
+/* Web Landscape */
+@media (orientation: landscape) and (min-width: 1440px) {
+  section#welcome.welcome .welcome-lead {
+    font-size: clamp(5.65vw, 2.25vw, 128px) !important;
+    -webkit-text-stroke: 1.5px #4e5943 !important;
+  }
+}
 /* ========================================================================== 
   修复背景浮雕水印（09_bg）在 iPad/横竖屏下被边缘裁切的问题
   直接粘贴到 styles/responsive.css 最末尾
@@ -454,7 +739,8 @@ section#welcome.welcome .onboarding-actions #swipeHint {
   section#welcome.welcome {
     background-color: #efe7d2 !important;
     background-position: center center !important;
-    background-size: 100% 100% !important; /* 完整展示整张 SVG 构图，绝不割掉顶部金币 */
+    background-size: 100% 100% !important;
+    /* 完整展示整张 SVG 构图，绝不割掉顶部金币 */
     background-repeat: no-repeat !important;
   }
 }
@@ -561,14 +847,17 @@ section#welcome.welcome #characterTrack .character-card.is-right {
     width: clamp(210px, 48vw, 280px) !important;
     height: clamp(210px, 48vw, 280px) !important;
   }
+
   section#welcome.welcome #characterTrack .is-left .character-art,
   section#welcome.welcome #characterTrack .is-right .character-art {
     width: clamp(120px, 28vw, 165px) !important;
     height: clamp(120px, 28vw, 165px) !important;
   }
+
   section#welcome.welcome #characterTrack .character-card.is-left {
     transform: translate(calc(-50% - clamp(105px, 24vw, 150px)), -50%) !important;
   }
+
   section#welcome.welcome #characterTrack .character-card.is-right {
     transform: translate(calc(-50% + clamp(105px, 24vw, 150px)), -50%) !important;
   }
@@ -579,14 +868,17 @@ section#welcome.welcome #characterTrack .character-card.is-right {
     width: clamp(200px, 42vh, 310px) !important;
     height: clamp(200px, 42vh, 310px) !important;
   }
+
   section#welcome.welcome #characterTrack .is-left .character-art,
   section#welcome.welcome #characterTrack .is-right .character-art {
     width: clamp(115px, 24vh, 180px) !important;
     height: clamp(115px, 24vh, 180px) !important;
   }
+
   section#welcome.welcome #characterTrack .character-card.is-left {
     transform: translate(calc(-50% - clamp(115px, 23vh, 185px)), -50%) !important;
   }
+
   section#welcome.welcome #characterTrack .character-card.is-right {
     transform: translate(calc(-50% + clamp(115px, 23vh, 185px)), -50%) !important;
   }
