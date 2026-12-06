@@ -849,7 +849,7 @@ return Math.round(screenW * 0.5);
       escapeHtml(code) +
       '</p><p class="ticket-detail-expiry">' +
       status +
-      ' · 30-day offer</p></div><footer class="ticket-detail-actions"><button class="ticket-save-button" type="button">Save ticket</button><button class="ticket-wallet-button" type="button">Add to Apple Wallet</button></footer>';
+      ' · 30-day offer</p></div><footer class="ticket-detail-actions"><button class="ticket-save-button" type="button">Save ticket</button><button class="ticket-wallet-button" type="button">Add to Wallet</button></footer>';
     closeButton.type = "button";
     closeButton.className = "modal-close";
     closeButton.setAttribute("aria-label", "Close coupon details");

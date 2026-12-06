@@ -20,7 +20,7 @@
     const formatData=(1<<3),remainder=formatData;let rem=remainder;for(let i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);const format=((formatData<<10)|rem)^0x5412;
     for(const copy of formatCopies)for(let i=0;i<copy.length;i++){const [r,c]=copy[i];set(r,c,((format>>>i)&1)!==0)}set(SIZE-8,8,true);
     let path='';for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++)if(matrix[r][c])path+='M'+(c+4)+' '+(r+4)+'h1v1h-1z';
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" role="img" aria-label="Redemption QR code" shape-rendering="crispEdges"><rect width="29" height="29" fill="#fff"/><path d="'+path+'" fill="#171914"/></svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" role="img" aria-label="Redemption QR code" shape-rendering="crispEdges"><rect width="29" height="29" fill="none"/><path d="'+path+'" fill="#171914"/></svg>';
   }
   window.DHQR={toSvg};
 })();

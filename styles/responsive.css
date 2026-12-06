@@ -130,7 +130,7 @@
     flex-direction: column;
     justify-content: flex-start;
     padding: 0;
-    background-image: url("../assets/09_bg/bg-onbording-vertical.svg");
+    background-image: url("../assets/09_bg/bg-onbording-vertical.png");
   }
 
   #welcome .onboarding-header {
@@ -298,14 +298,14 @@
 
 .top {
   top: 0;
-  right: max(8px, env(safe-area-inset-right));
+  right: max(0px, env(safe-area-inset-right));
   padding-top: max(20px, calc(env(safe-area-inset-top, 0px) + 12px));
   padding-bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px));
 }
 
 .top .stats {
   min-width: 0;
-  gap: clamp(3px, .6vw, 8px);
+  gap: clamp(.8rem, .6vw, 8px);
   flex-wrap: nowrap;
 }
 
@@ -330,7 +330,7 @@
 
 @media (max-width: 700px) {
   .top .stats {
-    gap: 4px;
+    gap: .5rem;
   }
 
   .hud-status {
@@ -407,9 +407,6 @@
     padding-top: 5px;
   }
 
-  .profile-section {
-    padding: 5px 0;
-  }
 
   .profile-pick {
     padding: 2px !important;
@@ -424,8 +421,8 @@
 
 @media (max-width: 380px) {
   .top {
-    left: max(6px, env(safe-area-inset-left));
-    right: max(6px, env(safe-area-inset-right));
+    left: max(.38rem, env(safe-area-inset-left));
+    right: max(.38rem, env(safe-area-inset-right));
   }
 
   .top .stats,
@@ -434,10 +431,10 @@
   }
 
   .avatar-hud {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-    min-height: 34px;
+    width: 2.125rem;
+    height: 2.125rem;
+    min-width: 2.125rem;
+    min-height: 2.125rem;
   }
 
   .hud-status .lives {
@@ -489,10 +486,10 @@
   }
 
   .avatar-hud {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-    min-height: 34px;
+    width: 2.125rem;
+    height: 2.125rem;
+    min-width: 2.125rem;
+    min-height: 2.125rem;
   }
 
   .hud-status .chip,
@@ -514,10 +511,6 @@
     bottom: max(4px, env(safe-area-inset-bottom));
   }
 
-  .controls button {
-    min-height: 46px;
-    min-width: 54px;
-  }
 
   .prompt {
     bottom: 62px;
@@ -537,10 +530,6 @@
     bottom: max(10px, env(safe-area-inset-bottom));
   }
 
-  .controls button {
-    min-height: 56px;
-    min-width: 58px;
-  }
 
   .prompt {
     max-width: 88vw;
@@ -548,26 +537,20 @@
   }
 }
 
-@media (orientation: portrait) {
+@media (orientation: portrait) and (orientation: landscape) {
   .ticket-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: .5rem;
   }
 
-  .ticket-entry {
-    padding: 16px 10px;
-  }
-}
-
-@media (orientation: landscape) {
   .ticket-detail-view {
-    gap: 14px;
-    max-height: calc(100dvh - 16px);
-    padding: 20px 14px;
+    gap: 1.5rem;
+    max-height: calc(100dvh - 1rem);
+    padding: 1.5rem 1rem 4rem 1rem;
   }
 
   .ticket-detail-content {
-    gap: 8px;
+    gap: 0px;
   }
 
   .ticket-detail-offer {
@@ -575,13 +558,12 @@
   }
 
   .ticket-qr {
-    width: 130px;
-    height: 130px;
-    padding: 8px;
+    width: 100%;
+    height: 100%;
   }
 
   .ticket-redemption-code {
-    margin: 1px 0;
+    margin: 0.1rem 0 0;
   }
 
   .ticket-detail-expiry {
@@ -653,7 +635,7 @@ section#welcome.welcome .onboarding-actions #swipeHint {
   }
 
   section#welcome.welcome .welcome-lead {
-    font-size: clamp(2.25rem, 7.8vw, 126px) !important;
+    font-size: clamp(2.12rem, 7.8vw, 126px) !important;
     -webkit-text-stroke: clamp(1.5px, 0.25vw, 2.2px) #4e5943 !important;
   }
 
@@ -675,8 +657,8 @@ section#welcome.welcome .onboarding-actions #swipeHint {
 /* 2. 横屏统一流式缩放（手机横屏 852px -> iPad 横屏 1024~1376px -> 桌面宽屏 1440px+） */
 @media (orientation: landscape) {
   section#welcome.welcome #onboardingMascot {
-    width: clamp(26px, 3.2vw, 46px) !important;
-    height: clamp(26px, 3.2vw, 46px) !important;
+    width: clamp(26px, 3.2vw, 2.875rem) !important;
+    height: clamp(26px, 3.2vw, 2.875rem) !important;
   }
 
   section#welcome.welcome .onboarding-brand b {

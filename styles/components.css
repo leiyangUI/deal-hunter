@@ -109,14 +109,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--mint);
+  border-radius: 999px;
+  overflow: hidden;
 }
 
 #overlay.profile-panel .profile-portrait img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  transform: scale(1.45);
+  object-fit: cover;
+  transform: scale(1.2);
 }
 
 .profile-title h2 {
@@ -171,13 +174,6 @@
   padding-top: 20px;
 }
 
-#overlay.profile-panel .profile-section {
-  min-width: 0;
-  padding: 14px 12px;
-  border: 1px solid var(--ln);
-  border-radius: 16px;
-  background: #fffaf0;
-}
 
 #overlay.profile-panel .profile-section h3 {
   margin: 0 0 5px;
@@ -188,7 +184,7 @@
 #overlay.profile-panel .profile-picks {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  gap: .5rem;
   width: 100%;
   margin-top: 12px;
 }
@@ -196,13 +192,11 @@
 #overlay.profile-panel .profile-pick {
   display: flex;
   width: 100%;
-  height: 132px;
-  min-height: 132px;
+  height: -webkit-fill-available;
   min-width: 0;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   padding: 8px 4px !important;
   border: 1px solid var(--ln) !important;
   border-radius: 14px !important;
@@ -212,7 +206,7 @@
 }
 
 #overlay.profile-panel .profile-pick.is-selected {
-  border: 2px solid #4b9d72 !important;
+  border: 1px solid #4b9d72 !important;
   background: #edf7e9 !important;
 }
 
@@ -331,10 +325,6 @@
   #overlay.profile-panel .profile-content {
     gap: 12px;
   }
-
-  #overlay.profile-panel .profile-section {
-    padding: 12px;
-  }
 }
 
 /* --- 3. 顶部 Tickets 通知气泡 --- */
@@ -346,7 +336,7 @@
 .ticket-notice {
   position: absolute;
   z-index: 12;
-  top: calc(100% + 6px);
+  top: calc(100% + .38rem);
   left: 50%;
   padding: 5px 9px;
   border: 1px solid #141414;
@@ -461,14 +451,14 @@
 
 .ticket-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 2fr));
+  grid-auto-flow: row;
   align-content: start;
   flex: 1 1 auto;
-  gap: 16px;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 2px 3px 8px 0;
+  gap: .5rem;
 }
 
 .ticket-entry {
@@ -478,18 +468,16 @@
   min-width: 0;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  gap: 3px;
-  padding: 12px 10px;
-  border: 1px solid var(--ln);
+  justify-content: space-between;
   border-radius: 18px;
-  background: rgba(255, 252, 245, 0.82);
+  background: rgba(255, 252, 245, 0.1);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--fg);
   text-align: center;
   white-space: normal;
   box-shadow: 0 3px 0 rgba(59, 43, 34, 0.08);
+      padding: 0px 0px 2rem;
 }
 
 .ticket-entry:hover {
@@ -500,11 +488,10 @@
 .ticket-entry-badge {
   position: relative;
   display: inline-flex;
-  flex: 0 0 128px;
+  flex: 0 0 168px;
   align-items: center;
   justify-content: center;
-  width: 140px;
-  height: 108px;
+  width: 100%;
   margin-inline: auto;
 }
 
@@ -632,9 +619,7 @@
   width: min(72vw, 240px);
   height: min(72vw, 240px);
   aspect-ratio: 1;
-  padding: 12px;
   border-radius: 12px;
-  background: #fff;
 }
 
 .ticket-qr svg {
@@ -644,10 +629,14 @@
 }
 
 .ticket-redemption-code {
-  margin: 4px 0 0;
+  margin: 0.1rem 0 0;
   color: #1c2118;
-  font: 800 18px/1.2 ui-monospace, monospace;
+  font: 400 1.2rem/1.2 ui-monospace, monospace;
   letter-spacing: 0.06em;
+  display: flex;
+  padding: .5rem 1rem;
+  background: var(--lilac);
+  border-radius: 0.5rem;
 }
 
 .ticket-detail-expiry {
@@ -659,51 +648,29 @@
   display: flex;
   flex: 0 0 auto;
   flex-direction: row;
-  gap: 10px;
+  gap: .5rem;
   width: 100%;
 }
 
 .ticket-detail-actions>button {
   flex: 1;
-  height: 44px;
-  min-height: 44px;
+  height: 2.875rem;
+  min-height: 2.875rem;
   padding: 0 8px;
-  border-radius: 12px;
-  font: 700 14px/1 "Sour Gummy", system-ui, sans-serif;
+  border-radius: 999px;
+  font: 700 1rem/1 "Sour Gummy", system-ui, sans-serif;
   white-space: nowrap;
+  background: #fff;
+  letter-spacing: 6%;
 }
 
-.ticket-save-button {
-  border: 1px solid rgba(28, 33, 24, 0.2);
-  background: #e9e1cb;
-  color: #1c2118;
-}
-
-.ticket-save-button:hover {
-  background: #e1d8c0;
-}
-
-.ticket-save-button:disabled {
-  opacity: 0.65;
-  cursor: wait;
-}
-
-.ticket-wallet-button {
-  border: 1px solid #111;
-  background: #141414;
-  color: #fff;
-}
-
-.ticket-wallet-button:hover {
-  background: #2b2b2b;
-}
 
 /* --- 6. 统一所有游戏通知/结算画面（FAIL / SUCCESS / Game Over / Pause） --- */
 #overlay.end-panel,
 #overlay.card-panel {
   background: rgba(18, 22, 18, 0.65) !important;
-  backdrop-filter: blur(6px) !important;
-  -webkit-backdrop-filter: blur(6px) !important;
+  backdrop-filter: blur(.38rem) !important;
+  -webkit-backdrop-filter: blur(.38rem) !important;
 }
 
 #overlay.end-panel .dialog,
@@ -757,7 +724,8 @@
 }
 
 #overlay.end-panel .actions,
-#overlay.card-panel .actions {
+#overlay.card-panel .actions， #overlay.tickets-panel .actions {
+  display: flex !important;
   display: flex !important;
   gap: 1rem;
   margin-top: 2rem !important;
@@ -768,22 +736,24 @@
 }
 
 #overlay.end-panel .actions button,
-#overlay.card-panel .actions button {
+#overlay.card-panel .actions button,
+#overlay.tickets-panel .ticket-save-button #overlay.ticket-detail-layer .ticket-save-button button {
   display: flex;
   width: 100%;
   align-items: center;
   justify-content: center;
   max-width: 357px !important;
   min-width: 170.5px;
-  height: 46px !important;
-  padding: 0 22px !important;
+  height: 2.875rem !important;
   border-radius: 999px !important;
-  font: 700 16px/1 "Sour Gummy", system-ui, sans-serif !important;
+  font: 700 1.2rem/1 "Sour Gummy", system-ui, sans-serif !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
 }
 
 #overlay.end-panel .actions .primary,
-#overlay.card-panel .actions .primary {
+#overlay.card-panel .actions .primary,
+#overlay.ticket-detail-layer .ticket-detail-actions .ticket-save-button,
+.ticket-save-button {
   border: 0 !important;
   background: #2f9f6c !important;
   color: rgba(245, 242, 232, 0.94) !important;
@@ -792,101 +762,103 @@
 
 #overlay.end-panel .actions button:not(.primary),
 #overlay.card-panel .actions button:not(.primary) {
-  border: 0 !important;
-  background: rgba(245, 242, 232, 0.94) !important;
-  color: #1c2118 !important;
-   letter-spacing: 6%;
-}
-
-/* --- 7. 过场提示与飞行动画 --- */
-.challenge-result {
-  width: 100%;
-}
-
-.challenge-transition {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: rgba(245, 242, 232, 0.94);
-  color: #3b2b22;
-  font: 600 14px/1.2 "Sour Gummy", system-ui, sans-serif;
-  text-align: center;
-}
-
-.challenge-transition strong {
-  font-size: 18px;
-  font-weight: 900;
-}
-
-#overlay.transition-panel {
-  padding: 0;
-  background: transparent;
-  backdrop-filter: none;
-  pointer-events: none;
-}
-
-#overlay.transition-panel .dialog {
-  width: auto;
-  max-width: calc(100vw - 32px);
-  max-height: none;
-  overflow: visible;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  box-shadow: none;
-}
-
-.reward-discount {
-  font-size: 22px;
-}
-
-.ticket-toast {
-  position: fixed;
-  z-index: 1200;
-  top: max(12px, env(safe-area-inset-top));
-  left: 50%;
-  max-width: min(92vw, 560px);
-  padding: 10px 16px;
-  border: 1px solid rgba(59, 43, 34, 0.22);
-  border-radius: 999px;
-  background: rgba(245, 242, 232, 0.96);
-  color: #3b2b22;
-  box-shadow: 0 4px 16px rgba(40, 30, 20, 0.16);
-  font: 700 14px/1.2 "Sour Gummy", system-ui, sans-serif;
-  text-align: center;
-  transform: translateX(-50%);
-}
-
-.ticket-toast[hidden] {
-  display: none !important;
-}
-
-.ticket-flight {
-  position: fixed;
-  z-index: 1300;
-  width: 112px;
-  height: 72px;
-  object-fit: contain;
-  pointer-events: none;
-  filter: drop-shadow(0 5px 8px rgba(40, 30, 20, 0.22));
-}
-
-@keyframes heroBob {
-
-  0%,
-  100% {
-    transform: scale(1.45) translateY(0);
+  #overlay.ticket-detail-layer .ticket-detail-actions button:not(.primary) {
+    border: 0 !important;
+    background: rgba(245, 242, 232, 0.94) !important;
+    color: #1c2118 !important;
+    letter-spacing: 6%;
   }
 
-  50% {
-    transform: scale(1.48) translateY(-7px);
+  /* --- 7. 过场提示与飞行动画 --- */
+  .challenge-result {
+    width: 100%;
   }
-}
 
-section#welcome.welcome #characterTrack .is-center .character-art {
-  animation: heroBob 1.3s ease-in-out infinite !important;
+  .challenge-transition {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(245, 242, 232, 0.94);
+    color: #3b2b22;
+    font: 600 14px/1.2 "Sour Gummy", system-ui, sans-serif;
+    text-align: center;
+  }
+
+  .challenge-transition strong {
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  #overlay.transition-panel {
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+    pointer-events: none;
+  }
+
+  #overlay.transition-panel .dialog {
+    width: auto;
+    max-width: calc(100vw - 32px);
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .reward-discount {
+    font-size: 22px;
+  }
+
+  .ticket-toast {
+    position: fixed;
+    z-index: 1200;
+    top: max(12px, env(safe-area-inset-top));
+    left: 50%;
+    max-width: min(92vw, 560px);
+    padding: 10px 16px;
+    border: 1px solid rgba(59, 43, 34, 0.22);
+    border-radius: 999px;
+    background: rgba(245, 242, 232, 0.96);
+    color: #3b2b22;
+    box-shadow: 0 4px 16px rgba(40, 30, 20, 0.16);
+    font: 700 14px/1.2 "Sour Gummy", system-ui, sans-serif;
+    text-align: center;
+    transform: translateX(-50%);
+  }
+
+  .ticket-toast[hidden] {
+    display: none !important;
+  }
+
+  .ticket-flight {
+    position: fixed;
+    z-index: 1300;
+    width: 112px;
+    height: 72px;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 5px 8px rgba(40, 30, 20, 0.22));
+  }
+
+  @keyframes heroBob {
+
+    0%,
+    100% {
+      transform: scale(1.45) translateY(0);
+    }
+
+    50% {
+      transform: scale(1.48) translateY(-7px);
+    }
+  }
+
+  section#welcome.welcome #characterTrack .is-center .character-art {
+    animation: heroBob 1.3s ease-in-out infinite !important;
+  }
 }

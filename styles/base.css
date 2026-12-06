@@ -12,6 +12,7 @@
   --gold: #f6c744;
   --sky: #a8d8e8;
   --lilac: #cdbcf0;
+  --btnShadow: 3px 3px 24px 3px #232d2736;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -31,7 +32,7 @@ body {
   background: var(--bg);
   overscroll-behavior: none;
   color: var(--fg);
-  font: 15px/1.5 Inter, system-ui, Arial, sans-serif;
+  font: 1rem/1.5 Inter, system-ui, Arial, sans-serif;
 }
 
 button {
@@ -75,13 +76,9 @@ button:focus-visible {
 kbd {
   display: inline-grid;
   place-items: center;
-  min-width: 34px;
-  height: 32px;
-  padding: 0 7px;
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--fg);
-  font: 700 14px/1 system-ui;
+  background: none;
+  color: var(--mut);
+  font: 700 1.5rem/1 system-ui;
   border: 1px solid var(--ln);
 }
 
@@ -143,7 +140,6 @@ kbd {
   z-index: 8;
   align-self: start;
   justify-self: stretch;
-  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
   pointer-events: none;
 }
 
@@ -154,7 +150,7 @@ kbd {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  gap: 6px;
+  padding: 0 1rem;
 }
 
 .top .hud-status,
@@ -162,15 +158,16 @@ kbd {
   display: flex;
   align-items: center;
   pointer-events: auto;
+  justify-content: flex-start;
 }
 
 .top .hud-status {
-  gap: clamp(12px, 1.6vw, 14px);
+  gap: clamp(1px, 1.6vw, 14px);
   min-width: 0;
 }
 
 .top .hud-actions {
-  gap: 16px;
+  gap: .5rem;
   flex-shrink: 0;
 }
 
@@ -207,16 +204,18 @@ kbd {
 .top .avatar-hud {
   display: inline-flex;
   align-items: center;
-  gap: 0px;
+  gap: .38rem;
   flex-shrink: 0;
   width: auto;
   overflow: visible;
 }
 
 .top .avatar-hud img {
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
+  display: flex;
+  border: 1px solid rgba(246, 238, 217, 0.32);;
+  width: 2.125rem;
+  height: 2.125rem;
+  flex: 0 0 2.125rem;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -238,7 +237,7 @@ kbd {
 
 /* 2 & 3. 票券与金币 Canvas 图标：保持 1:1 正方形画布比例（30×30px 与 26×26px），绝不被压成细竖线 */
 .top .chip {
-  gap: 6px;
+  gap: .38rem;
   flex-shrink: 0;
 }
 
@@ -248,8 +247,8 @@ kbd {
 
 .top .ticket-chip .hud-icon {
   display: block;
-  width: 36px;
-  height: 36px;
+    width: 26px;
+    height: 26px;
   flex-shrink: 0;
 }
 
@@ -265,14 +264,16 @@ kbd {
 }
 
 .top .life-icon {
-  width: 20px;
-  height: 20px;
+  width: 1.35rem;
+  height: 1.35rem;
   fill: #e04844;
   stroke: none;
   flex-shrink: 0;
 }
 
 .top .life-icon.is-lost {
+  width: .9rem;
+  height: .9rem;
   fill: none;
   stroke: #4a453b;
   stroke-width: 1.6;
@@ -293,7 +294,7 @@ kbd {
   border: 0;
   border-radius: 50%;
   background: rgba(246, 238, 217, 0.32);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--btnShadow);
   font-size: 0;
   color: #1c2118;
 }
@@ -360,13 +361,13 @@ kbd {
 
 .actions {
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: .5rem;
+  flex-wrap: nowrap;
   justify-content: center;
-  margin-top: 14px;
+  margin-top: .8rem;
 }
 
-.dialog .primary {
+.dialog .primary .ticket-save-button {
   background: var(--mint);
   border-color: #2f9f6c;
 }
@@ -473,7 +474,7 @@ p.end-stats {
   z-index: 10;
   align-self: start;
   justify-self: stretch;
-  padding: max(6px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  padding: max(.38rem, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -543,7 +544,7 @@ p.end-stats {
 
 #challengeHud .challengeMeter {
   width: 100%;
-  height: 6px;
+  height: .38rem;
   overflow: hidden;
   border: 1px solid rgba(59, 43, 34, 0.75);
   border-radius: 999px;
@@ -594,6 +595,9 @@ p.end-stats {
   gap: 10px;
   align-items: flex-end;
   pointer-events: auto;
+  background: rgba(246, 238, 217, 0.32);
+  border-radius: 999px;
+  box-shadow: var(--btnShadow);
 }
 
 .controls .move-cluster {
@@ -605,17 +609,15 @@ p.end-stats {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  min-width: 74px;
-  min-height: 66px;
-  padding: 7px 10px;
-  border: 1px solid var(--ln);
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--fg);
+  min-width: 4.88rem;
+  min-height: 4.88rem;
+  border-radius: 999px;
+  background: #efe7d231;
+  color: var(--mut);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+
 }
 
 .controls button kbd {
@@ -623,10 +625,9 @@ p.end-stats {
   border: 0;
 }
 
-.controls button small {
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+.controls button {
+  font-size: 1rem;
+  letter-spacing: 6%rem;
 }
 
 .controls .primary {

@@ -1,10 +1,13 @@
 /* All welcome-page styling stays isolated under #welcome. */
-#welcome[hidden] { display: none !important; }
+#welcome[hidden],
+#welcome.hidden {
+  display: none !important;
+}
 
 #welcome {
   display: flex;
-  min-height: 100dvh;
-  flex-direction: column;
+   height: 100dvh;
+  overflow: hidden;
   justify-content: space-between;
   box-sizing: border-box;
   padding: clamp(16px, 3vh, 32px) clamp(16px, 4vw, 40px);
@@ -222,9 +225,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: .38rem;
   min-height: 40px;
-  padding: 6px 12px;
+  padding: .38rem 12px;
   border: 1px solid rgba(115, 125, 133, .25);
   border-radius: 20px;
   background: rgba(255, 255, 255, .1);
