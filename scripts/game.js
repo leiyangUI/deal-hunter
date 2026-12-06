@@ -445,10 +445,6 @@ return Math.round(screenW * 0.5);
     overlay.classList.add("open");
     const first = overlay.querySelector("button:not(:disabled)");
     if (first) first.focus();
-const barColor = isChallenge ? "#e7e4d3" : "#4d5e59";
-    document.documentElement.style.backgroundColor = barColor;
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", barColor);
   }
   function close() {
     clearTimeout(offerTransitionTimer);
@@ -462,11 +458,6 @@ const barColor = isChallenge ? "#e7e4d3" : "#4d5e59";
     );
     overlay.innerHTML = "";
     if (lastFocus && lastFocus.focus) lastFocus.focus();
-    const isWelcome = $("welcome") && !$("welcome").hidden;
-    const barColor = isWelcome ? "#efe7d2" : "#a8d7d2";
-    document.documentElement.style.backgroundColor = barColor;
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", barColor);
   }
   async function toggleFullscreen() {
     try {
