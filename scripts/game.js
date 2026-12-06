@@ -445,6 +445,7 @@ return Math.round(screenW * 0.5);
     overlay.classList.add("open");
     const first = overlay.querySelector("button:not(:disabled)");
     if (first) first.focus();
+    setStatusBarColor("#5a6e68");
   }
   function close() {
     clearTimeout(offerTransitionTimer);
@@ -457,7 +458,9 @@ return Math.round(screenW * 0.5);
       "end-panel",
     );
     overlay.innerHTML = "";
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    setStatusBarColor($("welcome").hidden ? "#a8d7d2" : "#efe7d2"); // ← 只加这一行：关闭弹窗后，自动恢复成天空色（或欢迎页米黄色）
+  }
+
   }
   async function toggleFullscreen() {
     try {
