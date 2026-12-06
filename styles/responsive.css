@@ -708,7 +708,7 @@ section#welcome.welcome .onboarding-actions #swipeHint {
 /* Web Landscape */
 @media (orientation: landscape) and (min-width: 1440px) {
   section#welcome.welcome .welcome-lead {
-    font-size: clamp(5.65vw, 2.25vw, 128px) !important;
+    font-size: clamp(5.2vw, 2.25vw, 128px) !important;
     -webkit-text-stroke: 1.5px #4e5943 !important;
   }
 }

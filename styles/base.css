@@ -28,13 +28,13 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  overscroll-behavior: none; /* 彻底禁用 iPhone 橡皮筋上下回弹拖动 */
-  touch-action: none;        /* 防止浏览器把游戏里的滑动手势当成网页滚动 */
-  background: var(--bg);
   overscroll-behavior: none;
+  touch-action: none;
+  background: var(--bg);
   color: var(--fg);
   font: 1rem/1.5 Inter, system-ui, Arial, sans-serif;
 }
+
 
 
 button {
