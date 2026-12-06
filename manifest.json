@@ -3,12 +3,12 @@
   "short_name": "Deal Hunter",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "background_color": "#efe7d2",
   "theme_color": "#efe7d2",
   "icons": [
     {
-      "src": "./assets/03_characters/svg/character_bag.svg",
+      "src": "./assets/Logo/monster_icon_A_cutout.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
