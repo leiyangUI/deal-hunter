@@ -445,7 +445,9 @@ return Math.round(screenW * 0.5);
     overlay.classList.add("open");
     const first = overlay.querySelector("button:not(:disabled)");
     if (first) first.focus();
-    setStatusBarColor("#5a6e68");
+    document.documentElement.style.backgroundColor = "#5a6e68";
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", "#5a6e68");
   }
   function close() {
     clearTimeout(offerTransitionTimer);
@@ -458,9 +460,12 @@ return Math.round(screenW * 0.5);
       "end-panel",
     );
     overlay.innerHTML = "";
-    setStatusBarColor($("welcome").hidden ? "#a8d7d2" : "#efe7d2"); // ← 只加这一行：关闭弹窗后，自动恢复成天空色（或欢迎页米黄色）
-  }
-
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+        const isWelcome = $("welcome") && !$("welcome").hidden;
+    const barColor = isWelcome ? "#efe7d2" : "#a8d7d2";
+    document.documentElement.style.backgroundColor = barColor;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", barColor);
   }
   async function toggleFullscreen() {
     try {
