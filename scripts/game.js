@@ -790,7 +790,7 @@ return Math.round(screenW * 0.5);
     ctx.font = '700 54px "Sour Gummy", system-ui, sans-serif';
     ctx.fillText(coupon.merchant || "Local shop", w / 2, 104);
     ctx.drawImage(art, 260, 125, 380, 380);
-    ctx.font = "600 32px Inter, system-ui, sans-serif";
+    ctx.font = "600 2rem Inter, system-ui, sans-serif";
     ctx.fillText(
       discount +
       "% OFF · " +
@@ -806,7 +806,7 @@ return Math.round(screenW * 0.5);
     ctx.fillText(code, w / 2, 955);
     ctx.font = "500 27px Inter, system-ui, sans-serif";
     ctx.fillText(status + " · 30-day offer", w / 2, 1015);
-    ctx.font = "600 22px Inter, system-ui, sans-serif";
+    ctx.font = "600 1.375rem Inter, system-ui, sans-serif";
     ctx.fillStyle = "#6d6657";
     ctx.fillText("Deal Hunter", w / 2, 1120);
     const link = document.createElement("a");
@@ -2203,7 +2203,7 @@ cam = Math.max(0, Math.min(MAP - W, player.x - W * 0.5));
         ctx.globalAlpha = 1 - p / 0.42;
         ctx.fillStyle =
           fx.value >= 50 ? "#ffe071" : fx.value > 10 ? "#d8fff0" : "#fff5c3";
-        ctx.font = "900 15px system-ui";
+        ctx.font = "900 .9375rem system-ui";
         ctx.textAlign = "center";
         ctx.strokeStyle = "rgba(59,43,34,.78)";
         ctx.lineWidth = 2;

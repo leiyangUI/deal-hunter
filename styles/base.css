@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DEAL HUNTER — Base Stylesheet (Clean CSS Grid & Zero !important)
+   DEAL HUNTER — (Clean CSS Grid & Zero !important)
    ========================================================================== */
 
 :root {
@@ -12,7 +12,7 @@
   --gold: #f6c744;
   --sky: #a8d8e8;
   --lilac: #cdbcf0;
-  --btnShadow: 3px 3px 24px 3px #232d2736;
+  --btnShadow: 3px 3px 1.5rem 3px #232d2736;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -57,7 +57,7 @@ button:focus-visible {
 
 .wrap {
   width: 100%;
-  min-height: 100dvh;
+  height: 100dvh;
   max-width: none;
   margin: 0;
   padding: 0;
@@ -301,8 +301,8 @@ kbd {
 
 .top #pauseBtn svg,
 .top #musicBtn svg {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   flex-shrink: 0;
 }
 
@@ -316,7 +316,7 @@ kbd {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 1rem;
 }
 
 .modal-backdrop {
@@ -330,13 +330,13 @@ kbd {
 
 .dialog {
   position: relative;
-  width: min(460px, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
+  width: min(460px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
   overflow: auto;
   background: var(--card);
   border: 1px solid var(--ln);
   border-radius: 14px;
-  padding: clamp(20px, 4vw, 32px);
+  padding: clamp(1.25rem, 4vw, 2rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -347,7 +347,7 @@ kbd {
 .dialog h2 {
   margin: 0 0 8px;
   font-family: "Sour Gummy", sans-serif;
-  font-size: 22px;
+  font-size: 1.375rem;
 }
 
 .dialog p {
@@ -375,10 +375,10 @@ kbd {
 .modal-close,
 .profile-rules-close,
 #challengeHud button#challengeBack {
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  min-height: 32px;
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  min-height: 2rem;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -397,8 +397,8 @@ kbd {
 
 .modal-close svg,
 #challengeBack svg {
-  width: 22px;
-  height: 22px;
+  width: 1.375rem;
+  height: 1.375rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.4;
@@ -474,7 +474,7 @@ p.end-stats {
   z-index: 10;
   align-self: start;
   justify-self: stretch;
-  padding: max(.38rem, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  padding: max(.38rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right)) 0 max(.75rem, env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -488,7 +488,7 @@ p.end-stats {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr) max-content;
   align-items: center;
-  gap: clamp(4px, 1vw, 12px);
+  gap: clamp(4px, 1vw, .75rem);
   width: 100%;
   min-height: 30px;
 }
@@ -498,7 +498,7 @@ p.end-stats {
   align-items: center;
   gap: 5px;
   white-space: nowrap;
-  font-size: clamp(12px, 1.5vw, 17px);
+  font-size: clamp(.75rem, 1.5vw, 17px);
 }
 
 .challenge-score b { font-size: 1.12em; }
@@ -508,7 +508,7 @@ p.end-stats {
   min-width: 0;
   text-align: center;
   white-space: nowrap;
-  font: 800 clamp(12px, 1.5vw, 18px)/1 "Sour Gummy", system-ui, sans-serif;
+  font: 800 clamp(.75rem, 1.5vw, 1.125rem)/1 "Sour Gummy", system-ui, sans-serif;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -519,7 +519,7 @@ p.end-stats {
   justify-content: flex-end;
   gap: 5px;
   white-space: nowrap;
-  font-size: clamp(13px, 1.6vw, 18px);
+  font-size: clamp(13px, 1.6vw, 1.125rem);
 }
 
 .challenge-end span { min-width: 3ch; text-align: right; }
@@ -585,7 +585,7 @@ p.end-stats {
   z-index: 9;
   align-self: end;
   justify-self: stretch;
-  padding: 0 max(20px, env(safe-area-inset-right)) max(15px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  padding: 0 max(1.25rem, env(safe-area-inset-right)) max(.9375rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
   align-items: flex-end;
   pointer-events: none;
 }

@@ -6,13 +6,14 @@
 
 #welcome {
   display: flex;
-   height: 100dvh;
+  height: 100dvh;
   overflow: hidden;
   justify-content: space-between;
   box-sizing: border-box;
-  padding: clamp(16px, 3vh, 32px) clamp(16px, 4vw, 40px);
-  padding-top: max(20px, calc(env(safe-area-inset-top, 0px) + 12px));
-  padding-bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  
+  padding: clamp(1rem, 3vh, 2rem) clamp(1rem, 4vw, 40px);
+  padding-top: max(1.25rem, calc(env(safe-area-inset-top, 0px) + .75rem));
+  padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + .75rem));
   background: #efe7d2 url("../assets/09_bg/bg-onbording-horizontal.svg") center / cover no-repeat;
   color: #141414;
   text-align: center;
@@ -22,7 +23,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 1.5rem;
   width: 100%;
 }
 
@@ -34,7 +35,7 @@
   min-width: 0;
   color: #4f4b3b;
   font-family: "Sour Gummy", sans-serif;
-  font-size: clamp(15px, 1.3vw, 22px);
+  font-size: clamp(.9375rem, 1.3vw, 1.375rem);
   font-weight: 600;
   line-height: 1;
   text-align: left;
@@ -42,8 +43,8 @@
 
 #welcome .onboarding-brand img {
   display: block;
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   flex: none;
 }
 
@@ -53,7 +54,7 @@
   margin: 0;
   color: #4a5240;
   font-family: "Sour Gummy", sans-serif;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 400;
   line-height: 1;
   letter-spacing: .06em;
@@ -72,14 +73,19 @@
   text-align: center;
 }
 
-#welcome .welcome-lead.lead-portrait { display: none; }
-#welcome .welcome-lead.lead-landscape { display: block; }
+#welcome .welcome-lead.lead-portrait {
+  display: none;
+}
+
+#welcome .welcome-lead.lead-landscape {
+  display: block;
+}
 
 #welcome .onboarding-main {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
   align-items: center;
-  gap: clamp(24px, 5vw, 64px);
+  gap: clamp(1.5rem, 5vw, 4rem);
   width: 100%;
   height: 100%;
   max-width: 1120px;
@@ -92,7 +98,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 2vh, 28px);
+  gap: clamp(.75rem, 2vh, 1.75rem);
 }
 
 #welcome .onboarding-headings {
@@ -155,9 +161,20 @@
   transition: transform .25s ease, opacity .25s ease;
 }
 
-#welcome .character-card.is-left { order: 1; }
-#welcome .character-card.is-center { order: 2; z-index: 2; filter: none; opacity: 1; }
-#welcome .character-card.is-right { order: 3; }
+#welcome .character-card.is-left {
+  order: 1;
+}
+
+#welcome .character-card.is-center {
+  order: 2;
+  z-index: 2;
+  filter: none;
+  opacity: 1;
+}
+
+#welcome .character-card.is-right {
+  order: 3;
+}
 
 #welcome .character-card.is-left,
 #welcome .character-card.is-right {
@@ -187,20 +204,20 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(16px, 3vh, 28px);
+  gap: clamp(1rem, 3vh, 1.75rem);
 }
 
 #welcome #startGame {
   width: min(100%, 360px);
   height: clamp(50px, 7vh, 62px);
   margin: 0;
-  padding: 0 18px;
+  padding: 0 1.125rem;
   border: 0;
   border-radius: 14px;
   background: #2f9f6c;
   color: #141414;
   font-family: "Sour Gummy", sans-serif;
-  font-size: clamp(18px, 2.2vw, 24px);
+  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
   font-weight: 700;
   line-height: 1;
 }
@@ -215,7 +232,7 @@
   max-width: 360px;
   margin: 0;
   color: #89939c;
-  font-size: clamp(11px, 1.4vw, 16px);
+  font-size: clamp(11px, 1.4vw, 1rem);
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
@@ -227,9 +244,9 @@
   justify-content: center;
   gap: .38rem;
   min-height: 40px;
-  padding: .38rem 12px;
+  padding: .38rem .75rem;
   border: 1px solid rgba(115, 125, 133, .25);
-  border-radius: 20px;
+  border-radius: 1.25rem;
   background: rgba(255, 255, 255, .1);
   color: inherit;
   font: inherit;
@@ -251,10 +268,14 @@
 }
 
 #welcome .gesture-pill.touch-swipe,
-#welcome .gesture-pill.touch-tap { display: none; }
+#welcome .gesture-pill.touch-tap {
+  display: none;
+}
 
 #welcome .gesture-pill.keyboard-choose,
-#welcome .gesture-pill.keyboard-start { display: inline-flex; }
+#welcome .gesture-pill.keyboard-start {
+  display: inline-flex;
+}
 
 /* ====== 欢迎页（#welcome）最终响应式精确锁死规范 ====== */
 
@@ -271,7 +292,7 @@
 /* 2. 副标题 Choose Your Character 恢复干净简洁的实心深灰色字体（去掉空心描边） */
 #welcome #characterTitle {
   font-family: 'Sour Gummy', sans-serif !important;
-   color: rgba(115, 125, 133, 0.42);
+  color: rgba(115, 125, 133, 0.42);
   -webkit-text-stroke: 0 !important;
   text-shadow: none !important;
   font-weight: 500 !important;
@@ -321,20 +342,23 @@
     max-width: 1140px !important;
     width: 100% !important;
     margin: auto !important;
-    gap: clamp(20px, 4vw, 48px) !important;
+    gap: clamp(1.25rem, 4vw, 48px) !important;
   }
+
   #welcome .is-center canvas {
     width: clamp(230px, 44vh, 360px) !important;
     height: clamp(230px, 44vh, 360px) !important;
   }
+
   #welcome .is-left canvas,
   #welcome .is-right canvas {
     width: clamp(135px, 26vh, 210px) !important;
     height: clamp(135px, 26vh, 210px) !important;
   }
+
   #welcome .is-left,
   #welcome .is-right {
-    margin: 0 clamp(-36px, -3vw, -18px) !important;
+    margin: 0 clamp(-36px, -3vw, -1.125rem) !important;
   }
 }
 
@@ -344,19 +368,22 @@
     width: clamp(250px, 48vw, 340px) !important;
     height: clamp(250px, 48vw, 340px) !important;
   }
+
   #welcome .is-left canvas,
   #welcome .is-right canvas {
     width: clamp(145px, 28vw, 200px) !important;
     height: clamp(145px, 28vw, 200px) !important;
   }
+
   #welcome .is-left,
   #welcome .is-right {
-    margin: 0 -24px !important;
+    margin: 0 -1.5rem !important;
   }
 }
 
 /* ====== 仅修复横屏（landscape）角色间距与 Logo 左边距 ====== */
 @media (orientation: landscape) {
+
   /* 1. 消除左上角 Logo 多余左边距，与顶部主标题左右边缘严格对齐 */
   #welcome .onboarding-header,
   #welcome header {
@@ -368,6 +395,7 @@
     margin-right: auto !important;
     justify-content: space-between !important;
   }
+
   #welcome .onboarding-brand {
     margin-left: 0 !important;
     padding-left: 0 !important;
@@ -388,6 +416,7 @@
     position: relative !important;
     z-index: 3 !important;
   }
+
   #welcome .is-center canvas {
     width: clamp(230px, 46vh, 340px) !important;
     height: clamp(230px, 46vh, 340px) !important;
@@ -399,12 +428,14 @@
     z-index: 1 !important;
     transform: translateX(35%) !important;
   }
+
   /* 右侧配角向左边主角靠拢，彻底远离右侧按钮区 */
   #welcome .is-right {
     position: relative !important;
     z-index: 1 !important;
     transform: translateX(-35%) !important;
   }
+
   #welcome .is-left canvas,
   #welcome .is-right canvas {
     width: clamp(135px, 27vh, 200px) !important;

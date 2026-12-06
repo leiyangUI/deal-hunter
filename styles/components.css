@@ -1,21 +1,21 @@
 /* ==========================================================================
-   DEAL HUNTER — Components Stylesheet (Clean & Deduplicated)
+   DEAL HUNTER — Components (Clean & Deduplicated)
    包含：帮助弹窗、全屏 Profile、全屏 My Tickets、QR 核销弹窗 & 无白框结算画面
    ========================================================================== */
 
 /* --- 1. 帮助说明弹窗 --- */
 .level-help {
-  width: 24px;
-  height: 24px;
-  min-height: 24px !important;
+  width: 1.5rem;
+  height: 1.5rem;
+  min-height: 1.5rem !important;
   padding: 0 !important;
   border-radius: 50% !important;
-  font-size: 12px !important;
+  font-size: .75rem !important;
 }
 
 .help-level {
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: 10px .75rem;
+  border-radius: .75rem;
   background: #f6eed9;
   font-weight: 700;
 }
@@ -39,7 +39,7 @@
   flex-direction: column;
   width: 100%;
   max-width: 100%;
-  margin: 12px 0 0;
+  margin: .75rem 0 0;
   overflow: hidden;
 }
 
@@ -61,7 +61,7 @@
   display: block !important;
   width: 100% !important;
   max-width: none !important;
-  min-height: 100dvh;
+  height: 100dvh;
   max-height: none !important;
   min-width: 0;
   margin: 0 !important;
@@ -77,31 +77,31 @@
 
 #overlay.profile-panel .profile-page {
   width: 100%;
-  min-height: 100dvh;
+  height: 100dvh;
   max-width: 720px;
   margin: 0 auto;
-  padding: max(20px, calc(env(safe-area-inset-top, 0px) + 12px)) 20px max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  padding: max(1.25rem, calc(env(safe-area-inset-top, 0px) + .75rem)) 1.25rem max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + .75rem));
   box-sizing: border-box;
 }
 
 #overlay.profile-panel .modal-close {
   position: fixed;
-  top: max(12px, calc(env(safe-area-inset-top, 0px) + 12px));
-  right: max(12px, calc(env(safe-area-inset-right, 0px) + 12px));
+  top: max(.75rem, calc(env(safe-area-inset-top, 0px) + .75rem));
+  right: max(.75rem, calc(env(safe-area-inset-right, 0px) + .75rem));
 }
 
 #overlay.profile-panel .profile-head {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 4px 56px 12px 0;
+  padding: 4px 56px .75rem 0;
   border-bottom: 1px solid var(--ln);
 }
 
 #overlay.profile-panel .profile-portrait {
-  flex: 0 0 64px;
-  width: 64px;
-  height: 64px;
+  flex: 0 0 4rem;
+  width: 4rem;
+  height: 4rem;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: #f8efd9;
@@ -139,7 +139,7 @@
 .profile-note {
   margin: 3px 0 0 !important;
   color: var(--mut);
-  font-size: 12px;
+  font-size: .75rem;
   line-height: 1.35;
 }
 
@@ -148,11 +148,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 22px;
-  width: 22px;
-  height: 22px;
-  min-width: 22px;
-  min-height: 22px;
+  flex: 0 0 1.375rem;
+  width: 1.375rem;
+  height: 1.375rem;
+  min-width: 1.375rem;
+  min-height: 1.375rem;
   padding: 0 !important;
   border: 1px solid rgba(0, 0, 0, 0.2) !important;
   border-radius: 50% !important;
@@ -171,13 +171,13 @@
   align-items: stretch;
   gap: 14px;
   width: 100%;
-  padding-top: 20px;
+  padding-top: 1.25rem;
 }
 
 
 #overlay.profile-panel .profile-section h3 {
   margin: 0 0 5px;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.25;
 }
 
@@ -186,7 +186,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .5rem;
   width: 100%;
-  margin-top: 12px;
+  margin-top: .75rem;
 }
 
 #overlay.profile-panel .profile-pick {
@@ -213,7 +213,7 @@
 #overlay.profile-panel .profile-pick-label {
   display: block;
   width: 100%;
-  font-size: 12px;
+  font-size: .75rem;
   line-height: 1.15;
   font-weight: 700;
   color: var(--mut);
@@ -280,7 +280,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 1.25rem;
   background: rgba(20, 22, 18, 0.55);
   backdrop-filter: blur(4px);
 }
@@ -295,11 +295,11 @@
   max-height: calc(100dvh - 40px);
   overflow: auto;
   margin: 0;
-  padding: 22px 20px;
+  padding: 1.375rem 1.25rem;
   border: 1px solid var(--ln);
-  border-radius: 18px;
+  border-radius: 1.125rem;
   background: #f5f2e8;
-  box-shadow: 0 16px 48px #14141433;
+  box-shadow: 0 1rem 48px #14141433;
   font-size: 13px;
   line-height: 1.4;
   text-align: left;
@@ -323,7 +323,7 @@
 
 @media (max-width: 700px) {
   #overlay.profile-panel .profile-content {
-    gap: 12px;
+    gap: .75rem;
   }
 }
 
@@ -384,9 +384,9 @@
   max-width: none;
   height: 100dvh;
   max-height: none;
-  min-height: 100dvh;
+  height: 100dvh;
   overflow: hidden;
-  padding: max(20px, calc(env(safe-area-inset-top, 0px) + 12px)) max(20px, calc(env(safe-area-inset-right, 0px) + 12px)) max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px)) max(20px, calc(env(safe-area-inset-left, 0px) + 12px));
+  padding: max(1.25rem, calc(env(safe-area-inset-top, 0px) + .75rem)) max(1.25rem, calc(env(safe-area-inset-right, 0px) + .75rem)) max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + .75rem)) max(1.25rem, calc(env(safe-area-inset-left, 0px) + .75rem));
   border: 0;
   border-radius: 0;
   background: #efe7d2;
@@ -407,8 +407,8 @@
 #overlay.tickets-panel>.dialog>.modal-close {
   position: fixed;
   z-index: 2;
-  top: max(12px, calc(env(safe-area-inset-top, 0px) + 12px));
-  right: max(12px, calc(env(safe-area-inset-right, 0px) + 12px));
+  top: max(.75rem, calc(env(safe-area-inset-top, 0px) + .75rem));
+  right: max(.75rem, calc(env(safe-area-inset-right, 0px) + .75rem));
 }
 
 #overlay.tickets-panel .modal-close:focus-visible,
@@ -440,8 +440,8 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 0 48px 16px 0;
+  gap: .75rem;
+  padding: 0 48px 1rem 0;
   background: transparent;
 }
 
@@ -469,7 +469,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  border-radius: 18px;
+  border-radius: 1.125rem;
   background: rgba(255, 252, 245, 0.1);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -477,7 +477,7 @@
   text-align: center;
   white-space: normal;
   box-shadow: 0 3px 0 rgba(59, 43, 34, 0.08);
-      padding: 0px 0px 2rem;
+  padding: 0px 0px 2rem;
 }
 
 .ticket-entry:hover {
@@ -513,25 +513,25 @@
 }
 
 .ticket-entry-real-discount {
-  font: 800 15px/1 "Sour Gummy", system-ui, sans-serif;
+  font: 800 .9375rem/1 "Sour Gummy", system-ui, sans-serif;
   color: #2f9f6c;
   margin-top: -2px;
 }
 
 .ticket-entry-merchant {
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .ticket-entry-status {
   margin-top: 2px;
   color: var(--mut);
-  font-size: 12px;
+  font-size: .75rem;
   font-weight: 400;
 }
 
 .ticket-empty {
-  padding: 18px 10px;
-  border-radius: 12px;
+  padding: 1.125rem 10px;
+  border-radius: .75rem;
   background: #fffaf0;
   color: var(--mut);
   text-align: center;
@@ -544,7 +544,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: max(20px, calc(env(safe-area-inset-top, 0px) + 12px)) max(20px, calc(env(safe-area-inset-right, 0px) + 12px)) max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px)) max(20px, calc(env(safe-area-inset-left, 0px) + 12px));
+  padding: max(1.25rem, calc(env(safe-area-inset-top, 0px) + .75rem)) max(1.25rem, calc(env(safe-area-inset-right, 0px) + .75rem)) max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + .75rem)) max(1.25rem, calc(env(safe-area-inset-left, 0px) + .75rem));
   background: rgba(20, 22, 18, 0.55);
   backdrop-filter: blur(4px);
 }
@@ -556,11 +556,11 @@
   align-items: center;
   gap: 14px;
   width: min(440px, 100%);
-  max-height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 2rem);
   overflow: auto;
-  padding: 20px;
+  padding: 1.25rem;
   border: 1px solid var(--ln);
-  border-radius: 18px;
+  border-radius: 1.125rem;
   background: #fffaf0;
   text-align: center;
 }
@@ -577,20 +577,20 @@
   position: static;
   z-index: 10;
   display: inline-flex;
-  flex: 0 0 32px;
+  flex: 0 0 2rem;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  min-height: 32px;
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  min-height: 2rem;
   padding: 0;
   border: none;
   border-radius: 50%;
   outline: none;
   background: rgba(0, 0, 0, 0.08);
   color: #1c2118;
-  font-size: 18px;
+  font-size: 1.125rem;
   cursor: pointer;
 }
 
@@ -619,7 +619,7 @@
   width: min(72vw, 240px);
   height: min(72vw, 240px);
   aspect-ratio: 1;
-  border-radius: 12px;
+  border-radius: .75rem;
 }
 
 .ticket-qr svg {
@@ -675,7 +675,7 @@
 
 #overlay.end-panel .dialog,
 #overlay.card-panel .dialog {
-  width: min(560px, calc(100vw - 32px)) !important;
+  width: min(560px, calc(100vw - 2rem)) !important;
   max-height: none !important;
   overflow: visible !important;
   padding: 0 !important;
@@ -719,12 +719,13 @@
 #overlay.end-panel .end-subtitle {
   margin: 4px 0 !important;
   color: rgba(245, 242, 232, 0.94) !important;
-  font-size: clamp(15px, 3.2vw, 19px) !important;
+  font-size: clamp(.9375rem, 3.2vw, 19px) !important;
   letter-spacing: 6%;
 }
 
 #overlay.end-panel .actions,
-#overlay.card-panel .actions， #overlay.tickets-panel .actions {
+#overlay.card-panel .actions,
+#overlay.tickets-panel .actions {
   display: flex !important;
   display: flex !important;
   gap: 1rem;
@@ -737,7 +738,8 @@
 
 #overlay.end-panel .actions button,
 #overlay.card-panel .actions button,
-#overlay.tickets-panel .ticket-save-button #overlay.ticket-detail-layer .ticket-save-button button {
+#overlay.tickets-panel .ticket-save-button,
+#overlay.ticket-detail-layer .ticket-save-button button {
   display: flex;
   width: 100%;
   align-items: center;
@@ -747,7 +749,7 @@
   height: 2.875rem !important;
   border-radius: 999px !important;
   font: 700 1.2rem/1 "Sour Gummy", system-ui, sans-serif !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 4px .75rem rgba(0, 0, 0, 0.25) !important;
 }
 
 #overlay.end-panel .actions .primary,
@@ -761,104 +763,103 @@
 }
 
 #overlay.end-panel .actions button:not(.primary),
-#overlay.card-panel .actions button:not(.primary) {
-  #overlay.ticket-detail-layer .ticket-detail-actions button:not(.primary) {
-    border: 0 !important;
-    background: rgba(245, 242, 232, 0.94) !important;
-    color: #1c2118 !important;
-    letter-spacing: 6%;
+#overlay.card-panel .actions button:not(.primary),
+#overlay.ticket-detail-layer .ticket-detail-actions button:not(.primary) {
+  border: 0 !important;
+  background: rgba(245, 242, 232, 0.94) !important;
+  color: #1c2118 !important;
+  letter-spacing: 6%;
+}
+
+/* --- 7. 过场提示与飞行动画 --- */
+.challenge-result {
+  width: 100%;
+}
+
+.challenge-transition {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 1rem;
+  border-radius: 999px;
+  background: rgba(245, 242, 232, 0.94);
+  color: #3b2b22;
+  font: 600 14px/1.2 "Sour Gummy", system-ui, sans-serif;
+  text-align: center;
+}
+
+.challenge-transition strong {
+  font-size: 1.125rem;
+  font-weight: 900;
+}
+
+#overlay.transition-panel {
+  padding: 0;
+  background: transparent;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+
+#overlay.transition-panel .dialog {
+  width: auto;
+  max-width: calc(100vw - 2rem);
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.reward-discount {
+  font-size: 1.375rem;
+}
+
+.ticket-toast {
+  position: fixed;
+  z-index: 1200;
+  top: max(.75rem, env(safe-area-inset-top));
+  left: 50%;
+  max-width: min(92vw, 560px);
+  padding: 10px 1rem;
+  border: 1px solid rgba(59, 43, 34, 0.22);
+  border-radius: 999px;
+  background: rgba(245, 242, 232, 0.96);
+  color: #3b2b22;
+  box-shadow: 0 4px 1rem rgba(40, 30, 20, 0.16);
+  font: 700 14px/1.2 "Sour Gummy", system-ui, sans-serif;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.ticket-toast[hidden] {
+  display: none !important;
+}
+
+.ticket-flight {
+  position: fixed;
+  z-index: 1300;
+  width: 112px;
+  height: 72px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(40, 30, 20, 0.22));
+}
+
+@keyframes heroBob {
+
+  0%,
+  100% {
+    transform: scale(1.45) translateY(0);
   }
 
-  /* --- 7. 过场提示与飞行动画 --- */
-  .challenge-result {
-    width: 100%;
+  50% {
+    transform: scale(1.48) translateY(-7px);
   }
+}
 
-  .challenge-transition {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 10px 16px;
-    border-radius: 999px;
-    background: rgba(245, 242, 232, 0.94);
-    color: #3b2b22;
-    font: 600 14px/1.2 "Sour Gummy", system-ui, sans-serif;
-    text-align: center;
-  }
-
-  .challenge-transition strong {
-    font-size: 18px;
-    font-weight: 900;
-  }
-
-  #overlay.transition-panel {
-    padding: 0;
-    background: transparent;
-    backdrop-filter: none;
-    pointer-events: none;
-  }
-
-  #overlay.transition-panel .dialog {
-    width: auto;
-    max-width: calc(100vw - 32px);
-    max-height: none;
-    overflow: visible;
-    padding: 0;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .reward-discount {
-    font-size: 22px;
-  }
-
-  .ticket-toast {
-    position: fixed;
-    z-index: 1200;
-    top: max(12px, env(safe-area-inset-top));
-    left: 50%;
-    max-width: min(92vw, 560px);
-    padding: 10px 16px;
-    border: 1px solid rgba(59, 43, 34, 0.22);
-    border-radius: 999px;
-    background: rgba(245, 242, 232, 0.96);
-    color: #3b2b22;
-    box-shadow: 0 4px 16px rgba(40, 30, 20, 0.16);
-    font: 700 14px/1.2 "Sour Gummy", system-ui, sans-serif;
-    text-align: center;
-    transform: translateX(-50%);
-  }
-
-  .ticket-toast[hidden] {
-    display: none !important;
-  }
-
-  .ticket-flight {
-    position: fixed;
-    z-index: 1300;
-    width: 112px;
-    height: 72px;
-    object-fit: contain;
-    pointer-events: none;
-    filter: drop-shadow(0 5px 8px rgba(40, 30, 20, 0.22));
-  }
-
-  @keyframes heroBob {
-
-    0%,
-    100% {
-      transform: scale(1.45) translateY(0);
-    }
-
-    50% {
-      transform: scale(1.48) translateY(-7px);
-    }
-  }
-
-  section#welcome.welcome #characterTrack .is-center .character-art {
-    animation: heroBob 1.3s ease-in-out infinite !important;
-  }
+section#welcome.welcome #characterTrack .is-center .character-art {
+  animation: heroBob 1.3s ease-in-out infinite !important;
 }

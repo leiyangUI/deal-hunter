@@ -1,11 +1,11 @@
 /* Welcome composition changes only by orientation and primary pointer type. */
 @media (orientation: landscape) {
   #welcome {
-    min-height: 100dvh;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: clamp(16px, 3vh, 32px) clamp(24px, 5vw, 64px);
+    padding: clamp(1rem, 3vh, 2rem) clamp(1.5rem, 5vw, 4rem);
   }
 
   #welcome .onboarding-header {
@@ -40,7 +40,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(280px, .7fr);
     align-items: center;
-    gap: clamp(24px, 5vw, 64px);
+    gap: clamp(1.5rem, 5vw, 4rem);
     width: 100%;
     max-width: 1280px;
     margin: auto;
@@ -51,7 +51,7 @@
     flex-direction: column-reverse;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: .75rem;
     min-width: 0;
   }
 
@@ -93,7 +93,7 @@
     flex-direction: column-reverse;
     align-items: center;
     justify-content: center;
-    gap: clamp(16px, 3vh, 28px);
+    gap: clamp(1rem, 3vh, 1.75rem);
     min-width: 0;
     width: 100%;
     max-width: 440px;
@@ -102,8 +102,8 @@
 
   #welcome #startGame {
     width: 100%;
-    height: 64px;
-    border-radius: 16px;
+    height: 4rem;
+    border-radius: 1rem;
     font-size: 1.35rem;
   }
 
@@ -125,7 +125,7 @@
 
 @media (orientation: portrait) {
   #welcome {
-    min-height: 100dvh;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -139,7 +139,7 @@
     align-items: stretch;
     justify-content: flex-start;
     gap: 0;
-    padding: 20px 20px 0;
+    padding: 1.25rem 1.25rem 0;
   }
 
   #welcome .onboarding-header .onboarding-brand {
@@ -160,8 +160,8 @@
     align-items: center;
     width: 100%;
     max-width: none;
-    padding: 16px 20px 28px;
-    gap: 28px;
+    padding: 1rem 1.25rem 1.75rem;
+    gap: 1.75rem;
     margin: 0;
   }
 
@@ -220,7 +220,7 @@
     z-index: 1;
     filter: blur(1.5px);
     opacity: .85;
-    margin: 0 -32px;
+    margin: 0 -2rem;
   }
 
   #welcome .character-card.is-left .character-art,
@@ -235,7 +235,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: .75rem;
     width: 100%;
   }
 
@@ -299,8 +299,8 @@
 .top {
   top: 0;
   right: max(0px, env(safe-area-inset-right));
-  padding-top: max(20px, calc(env(safe-area-inset-top, 0px) + 12px));
-  padding-bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  padding-top: max(1.25rem, calc(env(safe-area-inset-top, 0px) + .75rem));
+  padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + .75rem));
 }
 
 .top .stats {
@@ -319,8 +319,8 @@
 }
 
 .dialog {
-  max-width: calc(100vw - 16px);
-  max-height: calc(100dvh - 16px);
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100dvh - 1rem);
   overscroll-behavior: contain;
 }
 
@@ -363,8 +363,8 @@
 
   .hud-status .hud-icon,
   .hud-status .life-icon {
-    width: 15px;
-    height: 15px;
+    width: .9375rem;
+    height: .9375rem;
   }
 
   .hud-actions {
@@ -387,7 +387,7 @@
   .profile-dialog {
     width: 100% !important;
     max-width: 100% !important;
-    max-height: calc(100dvh - 16px) !important;
+    max-height: calc(100dvh - 1rem) !important;
     padding: 13px !important;
   }
 
@@ -415,7 +415,7 @@
   .dialog:not(.game-panel) {
     width: 100%;
     max-width: 100%;
-    padding: 16px 14px;
+    padding: 1rem 14px;
   }
 }
 
@@ -443,8 +443,8 @@
   }
 
   .hud-status .life-icon {
-    width: 12px;
-    height: 12px;
+    width: .75rem;
+    height: .75rem;
   }
 
   .hud-status .chip {
@@ -503,8 +503,8 @@
   .hud-status .hud-icon,
   .hud-status .life-icon,
   .hud-actions svg {
-    width: 15px;
-    height: 15px;
+    width: .9375rem;
+    height: .9375rem;
   }
 
   .controls {
@@ -517,7 +517,7 @@
   }
 
   .dialog:not(.profile-dialog) {
-    padding: clamp(12px, 3vh, 22px);
+    padding: clamp(.75rem, 3vh, 1.375rem);
   }
 
   .da-ticket-canvas {
@@ -537,7 +537,8 @@
   }
 }
 
-@media (orientation: portrait) and (orientation: landscape) {
+@media (orientation: portrait),
+(orientation: landscape) {
   .ticket-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .5rem;
@@ -626,8 +627,8 @@ section#welcome.welcome .onboarding-actions #swipeHint {
 /* 1. 竖屏统一流式缩放（手机 393px -> iPad Mini 768px -> iPad Pro 1032px） */
 @media (orientation: portrait) {
   section#welcome.welcome #onboardingMascot {
-    width: clamp(28px, 4.5vw, 48px) !important;
-    height: clamp(28px, 4.5vw, 48px) !important;
+    width: clamp(1.75rem, 4.5vw, 48px) !important;
+    height: clamp(1.75rem, 4.5vw, 48px) !important;
   }
 
   section#welcome.welcome .onboarding-brand b {
@@ -640,7 +641,7 @@ section#welcome.welcome .onboarding-actions #swipeHint {
   }
 
   section#welcome.welcome #characterTitle {
-    font-size: clamp(16px, 2.4vw, 24px) !important;
+    font-size: clamp(1rem, 2.4vw, 1.5rem) !important;
   }
 
   section#welcome.welcome .onboarding-actions #startGame,
@@ -650,7 +651,7 @@ section#welcome.welcome .onboarding-actions #swipeHint {
 
   section#welcome.welcome .onboarding-actions #startGame {
     height: clamp(54px, 6.8vh, 72px) !important;
-    font-size: clamp(18px, 2.4vw, 24px) !important;
+    font-size: clamp(1.125rem, 2.4vw, 1.5rem) !important;
   }
 }
 
@@ -662,11 +663,11 @@ section#welcome.welcome .onboarding-actions #swipeHint {
   }
 
   section#welcome.welcome .onboarding-brand b {
-    font-size: clamp(16px, 1.9vw, 25px) !important;
+    font-size: clamp(1rem, 1.9vw, 25px) !important;
   }
 
   section#welcome.welcome #characterTitle {
-    font-size: clamp(15px, 1.8vw, 23px) !important;
+    font-size: clamp(.9375rem, 1.8vw, 23px) !important;
   }
 
   section#welcome.welcome .onboarding-actions #startGame,
@@ -711,6 +712,7 @@ section#welcome.welcome .onboarding-actions #swipeHint {
     -webkit-text-stroke: 1.5px #4e5943 !important;
   }
 }
+
 /* ========================================================================== 
   修复背景浮雕水印（09_bg）在 iPad/横竖屏下被边缘裁切的问题
   直接粘贴到 styles/responsive.css 最末尾
@@ -724,6 +726,9 @@ section#welcome.welcome .onboarding-actions #swipeHint {
     background-size: 100% 100% !important;
     /* 完整展示整张 SVG 构图，绝不割掉顶部金币 */
     background-repeat: no-repeat !important;
+    padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + .75rem));
+    padding-bottom: max(1rem, calc(env(safe-area-inset-bottom, 0px) + .75rem));
+
   }
 }
 
