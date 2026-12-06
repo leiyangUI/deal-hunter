@@ -228,13 +228,13 @@
   grid-template-columns: repeat(2, max-content);
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: .5rem;
   width: 100%;
-  max-width: 360px;
+  min-width: 357px;
   margin: 0;
   color: #89939c;
   font-size: clamp(11px, 1.4vw, 1rem);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.2;
   text-align: center;
 }
@@ -244,11 +244,7 @@
   align-items: center;
   justify-content: center;
   gap: .38rem;
-  min-height: 40px;
-  padding: .38rem .75rem;
-  border: 1px solid rgba(115, 125, 133, .25);
-  border-radius: 1.25rem;
-  background: rgba(255, 255, 255, .1);
+  min-height: 36px;
   color: inherit;
   font: inherit;
   font-weight: 300;
@@ -260,7 +256,7 @@
   min-width: 26px;
   height: 23px;
   place-items: center;
-  padding: 0 5px;
+  padding: 3px 8px;
   border: 1px solid rgba(115, 125, 133, .25);
   border-radius: 8px;
   background: rgba(255, 255, 255, .2);
@@ -305,7 +301,7 @@
 #welcome #startBtn,
 #welcome button[class*="start"] {
   width: 100% !important;
-  max-width: 360px !important;
+  min-width: 357px !important;
   margin-left: auto !important;
   margin-right: auto !important;
 }
@@ -314,7 +310,7 @@
 #welcome [class*="hint-grid"],
 #welcome [class*="controls"] {
   width: 100% !important;
-  max-width: 360px !important;
+  min-width: 357px !important;
   margin-left: auto !important;
   margin-right: auto !important;
 }

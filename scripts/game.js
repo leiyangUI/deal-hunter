@@ -536,10 +536,18 @@ return Math.round(screenW * 0.5);
     ended = false;
     startAt = performance.now() + 3000;
   }
+
+    function setStatusBarColor(hexColor) {
+    document.documentElement.style.backgroundColor = hexColor;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", hexColor);
+  }
+  
   function startStreet() {
     close();
     $("welcome").hidden = true;
     $("gameUI").hidden = false;
+    setStatusBarColor("#cfe8d5");
     resetRun();
     if (!musicOn) toggleMusic();
     world.focus();

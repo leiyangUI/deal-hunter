@@ -96,7 +96,7 @@
     gap: clamp(1rem, 3vh, 1.75rem);
     min-width: 0;
     width: 100%;
-    max-width: 440px;
+    min-width: 357px;
     border-radius: 999px;
   }
 
@@ -111,7 +111,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, max-content));
     justify-content: center;
-    gap: 10px;
+    gap: .5rem;
     width: 100%;
     max-width: 440px;
   }
@@ -120,6 +120,21 @@
     min-height: 44px;
     height: 44px;
     font-size: 1rem;
+  }
+
+   /* 防止横屏时左边玩家头像被 iPhone 灵动岛/刘海切掉，右边按钮贴边 */
+  #gameUI .hud,
+  #gameUI header,
+  #gameUI .top-bar {
+    padding-left: max(16px, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(16px, env(safe-area-inset-right, 0px)) !important;
+    box-sizing: border-box;
+  }
+
+  /* 顺便确保横屏时左下角 Jump 按钮也避开左侧刘海 */
+  #gameUI .jump-btn,
+  #gameUI #jumpBtn {
+    left: max(20px, calc(env(safe-area-inset-left, 0px) + 12px)) !important;
   }
 }
 
@@ -249,7 +264,7 @@
   #welcome #swipeHint {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 0px;
     width: 100%;
     max-width: none;
   }
@@ -612,7 +627,7 @@ section#welcome.welcome #characterTrack .character-card .character-art {
 section#welcome.welcome .onboarding-actions #startGame,
 section#welcome.welcome .onboarding-actions #swipeHint {
   width: 100% !important;
-  max-width: 357px !important;
+  min-width: 357px !important;
   margin-left: auto !important;
   margin-right: auto !important;
   letter-spacing: 6%;
@@ -672,7 +687,7 @@ section#welcome.welcome .onboarding-actions #swipeHint {
 
   section#welcome.welcome .onboarding-actions #startGame,
   section#welcome.welcome .onboarding-actions #swipeHint {
-    max-width: clamp(320px, 34vw, 460px) !important;
+    min-width: clamp(357px, 34vw, 460px) !important;
   }
 
   section#welcome.welcome .onboarding-actions #startGame {
