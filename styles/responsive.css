@@ -175,7 +175,9 @@
     align-items: center;
     width: 100%;
     max-width: none;
-    padding: 1rem 1.25rem 1.75rem;
+  
+    padding: 1rem 1.25rem max(2rem, calc(env(safe-area-inset-bottom, 0px) + 1.25rem));
+
     gap: 1.75rem;
     margin: 0;
   }
@@ -313,9 +315,12 @@
 
 .top {
   top: 0;
-  right: max(0px, env(safe-area-inset-right));
-  padding-top: max(1.25rem, calc(env(safe-area-inset-top, 0px) + .75rem));
-  padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + .75rem));
+  left: 0;
+  right: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
 }
 
 .top .stats {

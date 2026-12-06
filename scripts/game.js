@@ -542,12 +542,12 @@ return Math.round(screenW * 0.5);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute("content", hexColor);
   }
-  
+
   function startStreet() {
     close();
     $("welcome").hidden = true;
     $("gameUI").hidden = false;
-    setStatusBarColor("#cfe8d5");
+    setStatusBarColor("#a8d7d2");
     resetRun();
     if (!musicOn) toggleMusic();
     world.focus();
@@ -1541,6 +1541,7 @@ return Math.round(screenW * 0.5);
     ended = false;
     $("gameUI").hidden = true;
     $("welcome").hidden = false;
+    setStatusBarColor("#efe7d2");
     $("startGame").focus();
   }
   $("pauseBtn").onclick = pauseGame;
